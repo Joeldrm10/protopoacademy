@@ -1,3 +1,8 @@
+# Integração dos Treinos Individuais
+- [x] Guardar uma única vez e abrir WhatsApp com o resumo completo, mantendo uma ligação de retoma sem duplicar pedidos.
+- [x] Completar pesquisa, filtros, consulta/edição, estados, pagamentos, observações e exportação no Admin separado dos Footcamps.
+- [x] Testar o processo real em computador e telemóvel: um único pedido após duplo clique, WhatsApp preenchido, edição/estado/pagamento/Excel confirmados; 51 testes passaram e todos os dados de teste foram removidos.
+
 # Ajustes ao questionário de Treinos Individuais
 - [x] Atualizar posições, objetivos físicos, modalidades e nomes dos packs sem alterar preços nem dados antigos.
 - [x] Verificar gravação, apresentação no Admin, exportação e comportamento em computador e telemóvel; pedido real de teste confirmado e removido, dez testes passaram.

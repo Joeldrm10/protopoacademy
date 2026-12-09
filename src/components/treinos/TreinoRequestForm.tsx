@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DIAS, OBJETIVOS, PACKS, PACK_LABEL, POSICOES, eur, idade, treinoPreco, type PackTipo } from "@/lib/treinos";
+import { DIAS, OBJETIVOS, PACKS, PACK_LABEL, POSICOES, buildTreinoWhatsAppMessage, eur, idade, treinoPreco, type PackTipo } from "@/lib/treinos";
+import { WHATSAPP_NUMBER_EXPORT } from "@/lib/constants";
 
 const Section = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
   <fieldset className="border-t border-border pt-6 first:border-0 first:pt-0">
@@ -43,11 +44,17 @@ const TreinoRequestForm = () => {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     if (initAtletas >= 1 && initAtletas <= 5) setAtletas(String(initAtletas));
     if (initPack && PACKS.some((p) => p.value === initPack)) setPack(initPack);
   }, [initAtletas, initPack]);
+
+  useEffect(() => {
+    if (done) requestAnimationFrame(() => document.getElementById("treino-pedido-sucesso")?.scrollIntoView({ behavior: "auto", block: "center" }));
+  }, [done]);
 
   const menor = f.nascimento ? idade(f.nascimento) < 18 : true;
   const n = Number(atletas);
@@ -68,45 +75,68 @@ const TreinoRequestForm = () => {
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (sending) return;
+    if (submittingRef.current || sending || done) return;
     const e = validate();
     if (Object.keys(e).length) {
       document.getElementById(`tf-${Object.keys(e)[0]}`)?.focus();
       return;
     }
+    submittingRef.current = true;
     setSending(true);
     setSubmitError("");
-    const { error } = await supabase.from("treino_pedidos").insert({
-      nome_atleta: f.nome.trim(),
-      data_nascimento: f.nascimento,
-      encarregado: f.encarregado.trim() || null,
-      telemovel: f.telemovel.trim(),
-      email: f.email.trim() || null,
-      clube: f.clube.trim() || null,
-      posicoes,
-      disponibilidade: DIAS.filter((d) => d in dias).map((d) => ({ dia: d, horario: dias[d].trim() })),
-      disponibilidade_notas: f.dispNotas.trim() || null,
-      objetivos,
-      objetivos_texto: f.objetivosTexto.trim() || null,
-      atletas: n >= 1 && n <= 5 ? n : null,
-      grupo_formado: n > 1 && grupo ? grupo : null,
-      pack: PACKS.some((p) => p.value === pack) ? pack : null,
-      privacidade: true,
-    });
-    setSending(false);
-    if (error) {
-      setSubmitError("Não foi possível enviar o pedido. Verifica os dados e tenta novamente.");
-      return;
+    const whatsappWindow = window.open("about:blank", "_blank");
+    const disponibilidade = DIAS.filter((d) => d in dias).map((d) => ({ dia: d, horario: dias[d].trim() }));
+    try {
+      const { error } = await supabase.from("treino_pedidos").insert({
+        nome_atleta: f.nome.trim(),
+        data_nascimento: f.nascimento,
+        encarregado: f.encarregado.trim() || null,
+        telemovel: f.telemovel.trim(),
+        email: f.email.trim() || null,
+        clube: f.clube.trim() || null,
+        posicoes,
+        disponibilidade,
+        disponibilidade_notas: f.dispNotas.trim() || null,
+        objetivos,
+        objetivos_texto: f.objetivosTexto.trim() || null,
+        atletas: n >= 1 && n <= 5 ? n : null,
+        grupo_formado: n > 1 && grupo ? grupo : null,
+        pack: PACKS.some((p) => p.value === pack) ? pack : null,
+        privacidade: true,
+      });
+      if (error) {
+        whatsappWindow?.close();
+        setSubmitError("Não foi possível guardar o pedido. Verifica os dados e tenta novamente.");
+        return;
+      }
+      const message = buildTreinoWhatsAppMessage({
+        nome: f.nome.trim(), nascimento: f.nascimento, encarregado: f.encarregado.trim(), telemovel: f.telemovel.trim(),
+        email: f.email.trim(), clube: f.clube.trim(), posicoes, disponibilidade, disponibilidadeNotas: f.dispNotas.trim(),
+        objetivos, objetivosTexto: f.objetivosTexto.trim(), atletas: n >= 1 && n <= 5 ? n : null,
+        grupo: n > 1 ? grupo : "", pack: PACKS.some((p) => p.value === pack) ? pack as PackTipo : null,
+      });
+      const url = `https://wa.me/${WHATSAPP_NUMBER_EXPORT}?text=${encodeURIComponent(message)}`;
+      setWhatsappUrl(url);
+      setDone(true);
+      if (whatsappWindow && !whatsappWindow.closed) {
+        try { whatsappWindow.location.href = url; } catch { whatsappWindow.close(); }
+      }
+    } catch {
+      whatsappWindow?.close();
+      setSubmitError("Não foi possível guardar o pedido. Verifica a ligação e tenta novamente.");
+    } finally {
+      submittingRef.current = false;
+      setSending(false);
     }
-    setDone(true);
   };
 
   if (done) {
     return (
-      <div className="text-center py-10" role="status">
+      <div id="treino-pedido-sucesso" className="text-center py-10" role="status">
         <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
-        <h3 className="font-heading font-bold text-2xl md:text-3xl text-foreground mb-3">Pedido enviado com sucesso!</h3>
-        <p className="text-muted-foreground max-w-lg mx-auto">Obrigado pela confiança na ProTopo Academy. A nossa equipa entrará em contacto contigo para combinar os treinos e esclarecer todos os detalhes.</p>
+        <h3 className="font-heading font-bold text-2xl md:text-3xl text-foreground mb-3">Pedido de treino registado!</h3>
+        <p className="text-muted-foreground max-w-lg mx-auto">O pedido foi guardado. O WhatsApp foi aberto com a mensagem pronta; confirma o envio para a nossa equipa.</p>
+        {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground px-6 py-3 rounded-lg font-heading font-bold uppercase tracking-wider"><MessageCircle className="w-5 h-5" />Abrir mensagem no WhatsApp</a>}
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { treinoPreco, estadoPagamento, POSICOES, OBJETIVOS, PACK_LABEL } from "@/lib/treinos";
+import { treinoPreco, estadoPagamento, POSICOES, OBJETIVOS, PACK_LABEL, ESTADO_OPCOES, buildTreinoWhatsAppMessage } from "@/lib/treinos";
 
 const tabela: [number, number, number, number][] = [
   [1, 20, 85, 160], [2, 36, 153, 288], [3, 48, 204, 384], [4, 56, 238, 448], [5, 60, 255, 480],
@@ -37,5 +37,24 @@ describe("opções do questionário", () => {
 
   it("usa os três nomes de pack sem percentagens no questionário", () => {
     expect(PACK_LABEL).toEqual({ avulso: "Uma sessão", pack5: "Pack de 5 treinos", pack10: "Pack de 10 treinos" });
+  });
+
+  it("oferece os cinco estados de gestão pedidos", () => {
+    expect(ESTADO_OPCOES).toEqual(["novo", "contactado", "confirmado", "concluido", "cancelado"]);
+  });
+});
+
+describe("mensagem de WhatsApp do pedido", () => {
+  it("inclui todas as informações preenchidas no questionário", () => {
+    const message = buildTreinoWhatsAppMessage({
+      nome: "Atleta Teste", nascimento: "2015-04-10", encarregado: "Encarregado Teste", telemovel: "912345678",
+      email: "teste@example.com", clube: "Clube Teste", posicoes: ["Lateral direito", "Médio"],
+      disponibilidade: [{ dia: "Segunda-feira", horario: "18h" }, { dia: "Sábado", horario: "manhã" }],
+      disponibilidadeNotas: "Entrada sujeita a confirmação.", objetivos: ["Potência", "Força"], objetivosTexto: "Melhorar a aceleração.",
+      atletas: 2, grupo: "formado", pack: "pack5",
+    });
+    for (const text of ["⚽ *PRO TOPO ACADEMY — PEDIDO DE TREINO*", "Nome do atleta: Atleta Teste", "Data de nascimento: 10/04/2015", "Encarregado de educação: Encarregado Teste", "Telemóvel: 912345678", "Email: teste@example.com", "Clube atual: Clube Teste", "Posição: Lateral direito, Médio", "Disponibilidade: Segunda-feira (18h); Sábado (manhã)", "Componentes que pretende treinar: Potência, Força", "Objetivos do atleta: Melhorar a aceleração.", "Modalidade de treino: Grupo de 2 atletas — grupo já formado", "Pack pretendido: Pack de 5 treinos", "Informações adicionais: Entrada sujeita a confirmação."]) {
+      expect(message).toContain(text);
+    }
   });
 });

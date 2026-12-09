@@ -33,7 +33,8 @@ export const POSICOES = ["Guarda-redes", "Defesa central", "Lateral direito", "L
 export const DIAS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
 export const OBJETIVOS = ["Técnica individual", "Passe e receção", "Condução de bola", "Drible e situações de 1x1", "Finalização", "Pé não dominante", "Velocidade e agilidade", "Coordenação motora", "Posicionamento", "Tomada de decisão", "Confiança com bola", "Treino específico de guarda-redes", "Desenvolvimento global", "Potência", "Força", "Resistência", "Aceleração", "Explosividade", "Equilíbrio", "Mobilidade", "Mudança de direção", "Capacidade de salto", "Outro"];
 
-export const ESTADOS_PEDIDO: Record<string, string> = { novo: "Novo pedido", contactado: "Contactado", aguardar: "A aguardar confirmação", confirmado: "Confirmado", cancelado: "Cancelado" };
+export const ESTADOS_PEDIDO: Record<string, string> = { novo: "Pendente", contactado: "Contactado", aguardar: "A aguardar confirmação", confirmado: "Confirmado", concluido: "Concluído", cancelado: "Cancelado" };
+export const ESTADO_OPCOES = ["novo", "contactado", "confirmado", "concluido", "cancelado"];
 export const ESTADOS_SESSAO: Record<string, string> = { agendado: "Agendado", realizado: "Realizado", cancelado: "Cancelado", reagendado: "Reagendado" };
 export const PACK_LABEL: Record<string, string> = { avulso: "Uma sessão", pack5: "Pack de 5 treinos", pack10: "Pack de 10 treinos" };
 
@@ -54,3 +55,33 @@ export function idade(dataNascimento: string, hoje = new Date()) {
 export type Disponibilidade = { dia: string; horario: string }[];
 export const formatDisponibilidade = (d: unknown) =>
   Array.isArray(d) ? (d as Disponibilidade).map((x) => `${x.dia}${x.horario ? ` (${x.horario})` : ""}`).join("; ") : "";
+
+export type TreinoWhatsAppData = {
+  nome: string; nascimento: string; encarregado: string; telemovel: string; email: string; clube: string;
+  posicoes: string[]; disponibilidade: Disponibilidade; disponibilidadeNotas: string; objetivos: string[]; objetivosTexto: string;
+  atletas: number | null; grupo: string; pack: PackTipo | null;
+};
+
+export function buildTreinoWhatsAppMessage(data: TreinoWhatsAppData) {
+  const fallback = (value: string) => value.trim() || "Não indicado";
+  const nascimento = data.nascimento ? new Date(`${data.nascimento}T00:00:00`).toLocaleDateString("pt-PT") : "Não indicada";
+  const modalidade = data.atletas
+    ? `${data.atletas === 1 ? "Treino individual — 1 atleta" : `Grupo de ${data.atletas} atletas`}${data.atletas > 1 && data.grupo === "formado" ? " — grupo já formado" : data.atletas > 1 && data.grupo === "informacoes" ? " — pretende informações sobre o grupo" : ""}`
+    : "Não indicada";
+  return [
+    "⚽ *PRO TOPO ACADEMY — PEDIDO DE TREINO*", "",
+    `Nome do atleta: ${fallback(data.nome)}`,
+    `Data de nascimento: ${nascimento}`,
+    `Encarregado de educação: ${fallback(data.encarregado)}`,
+    `Telemóvel: ${fallback(data.telemovel)}`,
+    `Email: ${fallback(data.email)}`,
+    `Clube atual: ${fallback(data.clube)}`,
+    `Posição: ${data.posicoes.length ? data.posicoes.join(", ") : "Não indicada"}`,
+    `Disponibilidade: ${formatDisponibilidade(data.disponibilidade) || "Não indicada"}`,
+    `Componentes que pretende treinar: ${data.objetivos.length ? data.objetivos.join(", ") : "Não indicadas"}`,
+    `Objetivos do atleta: ${fallback(data.objetivosTexto)}`,
+    `Modalidade de treino: ${modalidade}`,
+    `Pack pretendido: ${data.pack ? PACK_LABEL[data.pack] : "Não indicado"}`,
+    `Informações adicionais: ${fallback(data.disponibilidadeNotas)}`,
+  ].join("\n");
+}

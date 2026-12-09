@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CalendarDays, Download, Loader2, MessageCircle, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, Download, Loader2, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ESTADOS_PEDIDO, ESTADOS_SESSAO, PACK_LABEL, eur, estadoPagamento, formatDisponibilidade, idade } from "@/lib/treinos";
 import { buildTreinosExcel } from "@/lib/treinosExcel";
 import { downloadBlob } from "@/lib/downloadFile";
+import TreinoPedidosTable from "@/components/admin/TreinoPedidosTable";
 
 type Pedido = Tables<"treino_pedidos">;
 type Pack = Tables<"treino_packs">;
@@ -19,7 +20,6 @@ type Pagamento = Tables<"treino_pagamentos">;
 
 const fmtDate = (d: string) => new Date(d + (d.length === 10 ? "T00:00:00" : "")).toLocaleDateString("pt-PT");
 const addMin = (t: string, m: number) => { const [h, mi] = t.split(":").map(Number); const x = h * 60 + mi + m; return `${String(Math.floor(x / 60) % 24).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`; };
-const wa = (tel: string) => `https://wa.me/${tel.replace(/\D/g, "").replace(/^(9\d{8})$/, "351$1")}`;
 const Stat = ({ label, value }: { label: string; value: string | number }) => (
   <div className="bg-card border border-border rounded-xl p-4"><p className="text-xs uppercase tracking-wider text-muted-foreground">{label}</p><p className="font-heading font-bold text-2xl text-foreground mt-1">{value}</p></div>
 );
@@ -111,7 +111,7 @@ const TreinosAdminPanel = () => {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-        <Stat label="Novos pedidos" value={pedidos.filter((p) => p.estado === "novo").length} />
+        <Stat label="Pedidos pendentes" value={pedidos.filter((p) => p.estado === "novo").length} />
         <Stat label="Atletas ativos" value={new Set(packsAtivos.map((k) => k.pedido_id)).size} />
         <Stat label="Treinos agendados" value={sessoes.filter((s) => s.estado === "agendado").length} />
         <Stat label="Treinos realizados" value={sessoes.filter((s) => s.estado === "realizado").length} />
@@ -136,24 +136,8 @@ const TreinosAdminPanel = () => {
           <TabsTrigger value="pagamentos">Pagamentos</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="pedidos" className="space-y-3">
-          {pedidos.length === 0 && <p className="text-muted-foreground text-sm">Ainda não existem pedidos.</p>}
-          {pedidos.map((p) => (
-            <details key={p.id} className="bg-card border border-border rounded-xl p-4">
-              <summary className="cursor-pointer flex flex-wrap gap-2 justify-between items-center">
-                <span className="font-semibold text-foreground">{p.nome_atleta} <span className="text-muted-foreground font-normal text-sm">· {fmtDate(p.created_at.slice(0, 10))}</span></span>
-                <span className="text-xs px-2 py-1 rounded bg-primary/15 text-primary">{ESTADOS_PEDIDO[p.estado]}</span>
-              </summary>
-              <PedidoDetalhe p={p} />
-              <div className="flex flex-wrap gap-2 mt-4">
-                <Select value={p.estado} onValueChange={(v) => run(supabase.from("treino_pedidos").update({ estado: v }).eq("id", p.id), "Estado atualizado")}>
-                  <SelectTrigger className="w-56"><SelectValue /></SelectTrigger>
-                  <SelectContent>{Object.entries(ESTADOS_PEDIDO).map(([k, l]) => <SelectItem key={k} value={k}>{l}</SelectItem>)}</SelectContent>
-                </Select>
-                <a href={wa(p.telemovel)} target="_blank" rel="noopener noreferrer"><Button variant="outline"><MessageCircle className="w-4 h-4" /> WhatsApp</Button></a>
-              </div>
-            </details>
-          ))}
+        <TabsContent value="pedidos">
+          <TreinoPedidosTable pedidos={pedidos} packs={packs} pagamentos={pagamentos} run={run} />
         </TabsContent>
 
         <TabsContent value="atletas" className="space-y-3">

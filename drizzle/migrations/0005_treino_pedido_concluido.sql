@@ -1,0 +1,2 @@
+ALTER TABLE public.treino_pedidos DROP CONSTRAINT IF EXISTS treino_pedidos_estado_check;
+ALTER TABLE public.treino_pedidos ADD CONSTRAINT treino_pedidos_estado_check CHECK (estado IN ('novo','contactado','aguardar','confirmado','concluido','cancelado'));
