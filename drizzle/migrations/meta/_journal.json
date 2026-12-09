@@ -29,6 +29,13 @@
       "when": 1796833499828,
       "tag": "0003_treinos_individuais",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796833836986,
+      "tag": "0004_treino_pedido_guard_definer",
+      "breakpoints": true
     }
   ]
 }
