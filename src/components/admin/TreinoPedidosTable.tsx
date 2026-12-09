@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Loader2, MessageCircle, Pencil, Search } from "lucide-react";
+import { Fragment, useMemo, useState } from "react";
+import { ChevronDown, Loader2, MessageCircle, Pencil, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Button } from "@/components/ui/button";
@@ -41,99 +41,190 @@ const toEditState = (p: Pedido): EditState => ({
   atletas: p.atletas ? String(p.atletas) : "0", grupo: p.grupo_formado ?? "0", pack: p.pack ?? "0", notas: p.notas_internas ?? "",
 });
 
+const modalidadeOf = (p: Pedido) => p.atletas ? (p.atletas === 1 ? "Individual" : `Grupo de ${p.atletas}${p.grupo_formado === "formado" ? " — grupo formado" : p.grupo_formado ? " — quer informações" : ""}`) : "Não indicada";
+const estadoBadge: Record<string, string> = {
+  novo: "bg-yellow-500/15 text-yellow-500 border-yellow-500/30", contactado: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+  confirmado: "bg-green-500/15 text-green-500 border-green-500/30", cancelado: "bg-destructive/15 text-destructive border-destructive/30",
+  concluido: "bg-secondary text-muted-foreground border-border", aguardar: "bg-secondary text-muted-foreground border-border",
+};
+const Card = ({ label, value, tone = "" }: { label: string; value: string | number; tone?: string }) => (
+  <div className="bg-card border border-border rounded-xl p-4"><p className="text-xs uppercase tracking-wider text-muted-foreground">{label}</p><p className={`font-heading font-bold text-2xl mt-1 ${tone || "text-foreground"}`}>{value}</p></div>
+);
+const Info = ({ label, value }: { label: string; value: string }) => (
+  <div><p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p><p className="text-foreground whitespace-pre-line break-words">{value || "—"}</p></div>
+);
+
 const TreinoPedidosTable = ({ pedidos, packs, pagamentos, run }: { pedidos: Pedido[]; packs: Pack[]; pagamentos: Pagamento[]; run: Run }) => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("todos");
+  const [modalidade, setModalidade] = useState("todas");
+  const [packFilter, setPackFilter] = useState("todos");
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [editing, setEditing] = useState<Pedido | null>(null);
   const filtered = useMemo(() => {
     const query = normalize(search.trim());
     return pedidos.filter((p) => {
       if (status !== "todos" && p.estado !== status) return false;
-      if (!query) return true;
-      return normalize([p.nome_atleta, p.encarregado ?? "", p.telemovel, p.email ?? "", p.clube ?? "", p.posicoes.join(" ")].join(" ")).includes(query);
+      if (modalidade === "individual" && p.atletas !== 1) return false;
+      if (modalidade === "grupo" && !(p.atletas && p.atletas > 1)) return false;
+      if (modalidade === "nd" && p.atletas) return false;
+      if (packFilter !== "todos" && (p.pack ?? "nd") !== packFilter) return false;
+      return !query || normalize(p.nome_atleta).includes(query);
     });
-  }, [pedidos, search, status]);
+  }, [pedidos, search, status, modalidade, packFilter]);
 
   const financial = (p: Pedido) => {
     const own = packs.filter((pack) => pack.pedido_id === p.id);
     const total = own.reduce((sum, pack) => sum + Number(pack.valor_total), 0);
     const paid = pagamentos.filter((payment) => own.some((pack) => pack.id === payment.pack_id)).reduce((sum, payment) => sum + Number(payment.valor), 0);
     return {
+      own, paid,
       value: own.length ? total : p.valor_estimado != null ? Number(p.valor_estimado) : null,
       payment: own.length ? estadoPagamento(total, paid) : "Sem pack atribuído",
     };
   };
+  const ativos = pedidos.filter((p) => p.estado !== "cancelado");
+  const prevista = ativos.reduce((sum, p) => sum + (financial(p).value ?? 0), 0);
+  const recebido = pagamentos.reduce((sum, payment) => sum + Number(payment.valor), 0);
+  const filtersOn = search || status !== "todos" || modalidade !== "todas" || packFilter !== "todos";
 
   return (
     <div className="space-y-4">
-      <div className="bg-card border border-border rounded-xl p-4 flex flex-col md:flex-row gap-3 md:items-end">
-        <div className="flex-1">
-          <Label htmlFor="treino-search">Pesquisar atleta</Label>
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <Card label="Total de inscrições" value={pedidos.length} />
+        <Card label="Inscrições filtradas" value={filtered.length} />
+        <Card label="Confirmados" value={pedidos.filter((p) => p.estado === "confirmado").length} tone="text-green-500" />
+        <Card label="Pendentes" value={pedidos.filter((p) => p.estado === "novo").length} tone="text-yellow-500" />
+        <Card label="Cancelados" value={pedidos.filter((p) => p.estado === "cancelado").length} tone="text-destructive" />
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <Card label="Receita total prevista" value={eur(prevista)} tone="text-primary" />
+        <Card label="Valor recebido" value={eur(recebido)} tone="text-green-500" />
+        <Card label="Valor por receber" value={eur(Math.max(prevista - recebido, 0))} tone="text-yellow-500" />
+      </div>
+
+      <div className="bg-card border border-border rounded-xl p-4 grid gap-3 md:grid-cols-[1fr_repeat(3,12rem)_auto] md:items-end">
+        <div>
+          <Label htmlFor="treino-search">Nome do atleta</Label>
           <div className="relative mt-1">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input id="treino-search" className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nome, encarregado, contacto, email ou clube" />
+            <Input id="treino-search" className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Pesquisar atleta" />
           </div>
         </div>
-        <div className="md:w-56">
-          <Label htmlFor="treino-status-filter">Filtrar por estado</Label>
+        <div>
+          <Label htmlFor="treino-status-filter">Estado</Label>
           <Select value={status} onValueChange={setStatus}>
             <SelectTrigger id="treino-status-filter" className="mt-1"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="todos">Todos os estados</SelectItem>
               {ESTADO_OPCOES.map((value) => <SelectItem key={value} value={value}>{ESTADOS_PEDIDO[value]}</SelectItem>)}
-              {status === "aguardar" && <SelectItem value="aguardar">A aguardar confirmação</SelectItem>}
             </SelectContent>
           </Select>
         </div>
-        {(search || status !== "todos") && <Button variant="outline" onClick={() => { setSearch(""); setStatus("todos"); }}>Limpar filtros</Button>}
+        <div>
+          <Label htmlFor="treino-modalidade-filter">Modalidade</Label>
+          <Select value={modalidade} onValueChange={setModalidade}>
+            <SelectTrigger id="treino-modalidade-filter" className="mt-1"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="todas">Todas</SelectItem><SelectItem value="individual">Individual</SelectItem>
+              <SelectItem value="grupo">Grupo</SelectItem><SelectItem value="nd">Não indicada</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="treino-pack-filter">Pack</Label>
+          <Select value={packFilter} onValueChange={setPackFilter}>
+            <SelectTrigger id="treino-pack-filter" className="mt-1"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="todos">Todos os packs</SelectItem>
+              {Object.entries(PACK_LABEL).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+              <SelectItem value="nd">Não indicado</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        {filtersOn ? <Button variant="outline" onClick={() => { setSearch(""); setStatus("todos"); setModalidade("todas"); setPackFilter("todos"); }}>Limpar</Button> : <span />}
       </div>
 
-      <p className="text-sm text-muted-foreground">{filtered.length} de {pedidos.length} pedidos</p>
       <div className="bg-card border border-border rounded-xl overflow-x-auto">
-        <table className="w-full min-w-[2300px] text-sm text-left">
+        <table className="w-full min-w-[1100px] text-sm text-left">
           <thead className="bg-secondary text-muted-foreground">
-            <tr>{["Data do pedido", "Nome do atleta", "Idade", "Encarregado de educação", "Telemóvel", "Email", "Clube", "Posição", "Disponibilidade", "Componentes de treino", "Objetivos", "Modalidade", "Pack pretendido", "Valor", "Estado do pagamento", "Estado da marcação", "Observações", "Ações"].map((heading) => <th key={heading} className="px-3 py-3 font-heading uppercase tracking-wide text-xs whitespace-nowrap">{heading}</th>)}</tr>
+            <tr>{["Estado", "Nome do atleta", "Idade", "Telemóvel", "Modalidade", "Pack", "Valor", "Pagamento", "Data de inscrição"].map((heading) => <th key={heading} className="px-3 py-3 font-heading uppercase tracking-wide text-xs whitespace-nowrap">{heading}</th>)}</tr>
           </thead>
           <tbody className="divide-y divide-border">
             {filtered.map((p) => {
               const money = financial(p);
+              const open = expanded === p.id;
               return (
-                <tr key={p.id} className="align-top text-foreground">
-                  <td className="px-3 py-3 whitespace-nowrap">{fmtDate(p.created_at.slice(0, 10))}</td>
-                  <td className="px-3 py-3 font-semibold min-w-44">{p.nome_atleta}</td>
-                  <td className="px-3 py-3">{idade(p.data_nascimento)} anos</td>
-                  <td className="px-3 py-3 min-w-40">{p.encarregado || "—"}</td>
-                  <td className="px-3 py-3 whitespace-nowrap">{p.telemovel}</td>
-                  <td className="px-3 py-3">{p.email || "—"}</td>
-                  <td className="px-3 py-3">{p.clube || "—"}</td>
-                  <td className="px-3 py-3 min-w-44">{p.posicoes.join(", ") || "—"}</td>
-                  <td className="px-3 py-3 min-w-52">{[formatDisponibilidade(p.disponibilidade), p.disponibilidade_notas].filter(Boolean).join(" — ") || "—"}</td>
-                  <td className="px-3 py-3 min-w-52">{p.objetivos.join(", ") || "—"}</td>
-                  <td className="px-3 py-3 min-w-52">{p.objetivos_texto || "—"}</td>
-                  <td className="px-3 py-3 min-w-40">{p.atletas ? (p.atletas === 1 ? "Individual" : `Grupo de ${p.atletas}${p.grupo_formado === "formado" ? " — grupo formado" : p.grupo_formado ? " — quer informações" : ""}`) : "Não indicada"}</td>
-                  <td className="px-3 py-3">{p.pack ? PACK_LABEL[p.pack] : "Não indicado"}</td>
-                  <td className="px-3 py-3 whitespace-nowrap">{money.value != null ? eur(money.value) : "—"}</td>
-                  <td className="px-3 py-3 whitespace-nowrap">{money.payment}</td>
-                  <td className="px-3 py-3 min-w-52">
-                    <Select value={p.estado} onValueChange={(value) => run(supabaseUpdateEstado(p.id, value), "Estado atualizado")}>
-                      <SelectTrigger aria-label={`Estado de ${p.nome_atleta}`}><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        {ESTADO_OPCOES.map((value) => <SelectItem key={value} value={value}>{ESTADOS_PEDIDO[value]}</SelectItem>)}
-                        {p.estado === "aguardar" && <SelectItem value="aguardar">A aguardar confirmação</SelectItem>}
-                      </SelectContent>
-                    </Select>
-                  </td>
-                  <td className="px-3 py-3 min-w-52">{p.notas_internas || "—"}</td>
-                  <td className="px-3 py-3">
-                    <div className="flex gap-2">
-                      <Button size="sm" variant="outline" aria-label={`Editar pedido de ${p.nome_atleta}`} onClick={() => setEditing(p)}><Pencil className="w-4 h-4" /></Button>
-                      <Button size="sm" variant="outline" asChild><a href={contactUrl(p.telemovel, p.nome_atleta)} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${p.nome_atleta} pelo WhatsApp`}><MessageCircle className="w-4 h-4" /></a></Button>
-                    </div>
-                  </td>
-                </tr>
+                <Fragment key={p.id}>
+                  <tr className="align-middle text-foreground">
+                    <td className="px-3 py-3 w-48">
+                      <Select value={p.estado} onValueChange={(value) => run(supabaseUpdateEstado(p.id, value), "Estado atualizado")}>
+                        <SelectTrigger aria-label={`Estado de ${p.nome_atleta}`} className={`h-8 border ${estadoBadge[p.estado] ?? ""}`}><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          {ESTADO_OPCOES.map((value) => <SelectItem key={value} value={value}>{ESTADOS_PEDIDO[value]}</SelectItem>)}
+                          {!ESTADO_OPCOES.includes(p.estado) && <SelectItem value={p.estado}>{ESTADOS_PEDIDO[p.estado] ?? p.estado}</SelectItem>}
+                        </SelectContent>
+                      </Select>
+                    </td>
+                    <td className="px-3 py-3">
+                      <button type="button" aria-expanded={open} onClick={() => setExpanded(open ? null : p.id)} className="flex items-center gap-1 font-semibold text-left hover:text-primary">
+                        <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />{p.nome_atleta}
+                      </button>
+                    </td>
+                    <td className="px-3 py-3 whitespace-nowrap">{idade(p.data_nascimento)} anos</td>
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      <a href={contactUrl(p.telemovel, p.nome_atleta)} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${p.nome_atleta} pelo WhatsApp`} className="inline-flex items-center gap-1.5 text-green-500 hover:underline"><MessageCircle className="w-4 h-4" />{p.telemovel}</a>
+                    </td>
+                    <td className="px-3 py-3">{modalidadeOf(p)}</td>
+                    <td className="px-3 py-3 whitespace-nowrap">{p.pack ? PACK_LABEL[p.pack] : "Não indicado"}</td>
+                    <td className="px-3 py-3 whitespace-nowrap">{money.value != null ? eur(money.value) : "—"}</td>
+                    <td className="px-3 py-3 whitespace-nowrap">{money.payment}</td>
+                    <td className="px-3 py-3 whitespace-nowrap">{fmtDate(p.created_at.slice(0, 10))}</td>
+                  </tr>
+                  {open && (
+                    <tr className="bg-secondary/30">
+                      <td colSpan={9} className="px-4 py-5">
+                        <div className="grid md:grid-cols-3 gap-6">
+                          <div className="space-y-3">
+                            <p className="font-heading uppercase tracking-wider text-primary text-sm">Dados do atleta</p>
+                            <Info label="Nome completo" value={p.nome_atleta} />
+                            <Info label="Data de nascimento" value={fmtDate(p.data_nascimento)} />
+                            <Info label="Idade" value={`${idade(p.data_nascimento)} anos`} />
+                            <Info label="Clube atual" value={p.clube ?? ""} />
+                            <Info label="Posição" value={p.posicoes.join(", ")} />
+                          </div>
+                          <div className="space-y-3">
+                            <p className="font-heading uppercase tracking-wider text-primary text-sm">Encarregado de educação</p>
+                            <Info label="Nome" value={p.encarregado ?? ""} />
+                            <Info label="Telemóvel" value={p.telemovel} />
+                            <Info label="Email" value={p.email ?? ""} />
+                            <p className="font-heading uppercase tracking-wider text-primary text-sm pt-2">Observações internas</p>
+                            <Info label="Notas" value={p.notas_internas ?? ""} />
+                          </div>
+                          <div className="space-y-3">
+                            <p className="font-heading uppercase tracking-wider text-primary text-sm">Informações de treino</p>
+                            <Info label="Dias disponíveis" value={formatDisponibilidade(p.disponibilidade)} />
+                            <Info label="Informações adicionais sobre a disponibilidade" value={p.disponibilidade_notas ?? ""} />
+                            <Info label="Componentes técnicos e físicos" value={p.objetivos.join(", ")} />
+                            <Info label="Objetivos do atleta" value={p.objetivos_texto ?? ""} />
+                            <Info label="Modalidade de treino" value={modalidadeOf(p)} />
+                            <Info label="Pack escolhido" value={p.pack ? PACK_LABEL[p.pack] : "Não indicado"} />
+                            <Info label="Valor final" value={money.value != null ? eur(money.value) : "—"} />
+                          </div>
+                        </div>
+                        <div className="mt-5 flex flex-wrap items-end gap-3 border-t border-border pt-4">
+                          <Button size="sm" variant="outline" onClick={() => setEditing(p)}><Pencil className="w-4 h-4" />Editar informações e observações</Button>
+                          {money.own.length > 0
+                            ? <QuickPayment packId={money.own[0].id} name={p.nome_atleta} run={run} />
+                            : <p className="text-xs text-muted-foreground">Para registar pagamentos, atribua primeiro um pack no separador "Packs".</p>}
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
               );
             })}
-            {filtered.length === 0 && <tr><td colSpan={18} className="px-4 py-10 text-center text-muted-foreground">Nenhum pedido corresponde à pesquisa.</td></tr>}
+            {filtered.length === 0 && <tr><td colSpan={9} className="px-4 py-10 text-center text-muted-foreground">Nenhuma inscrição corresponde aos filtros.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -149,6 +240,27 @@ const TreinoPedidosTable = ({ pedidos, packs, pagamentos, run }: { pedidos: Pedi
 };
 
 const supabaseUpdateEstado = (id: string, estado: string) => supabase.from("treino_pedidos").update({ estado }).eq("id", id);
+
+const QuickPayment = ({ packId, name, run }: { packId: string; name: string; run: Run }) => {
+  const [valor, setValor] = useState("");
+  const [metodo, setMetodo] = useState("");
+  const [saving, setSaving] = useState(false);
+  const save = async () => {
+    const v = Number(valor.replace(",", "."));
+    if (!(v > 0) || saving) return;
+    setSaving(true);
+    const ok = await run(supabase.from("treino_pagamentos").insert({ pack_id: packId, valor: v, metodo: metodo.trim() || null }), "Pagamento registado");
+    setSaving(false);
+    if (ok) { setValor(""); setMetodo(""); }
+  };
+  return (
+    <div className="flex flex-wrap items-end gap-2">
+      <div><Label htmlFor={`pag-${packId}`} className="text-xs">Valor recebido (€)</Label><Input id={`pag-${packId}`} inputMode="decimal" className="h-9 w-32" value={valor} onChange={(e) => setValor(e.target.value)} /></div>
+      <div><Label htmlFor={`met-${packId}`} className="text-xs">Método</Label><Input id={`met-${packId}`} className="h-9 w-36" value={metodo} onChange={(e) => setMetodo(e.target.value)} placeholder="MB Way, numerário…" /></div>
+      <Button size="sm" onClick={save} disabled={saving} aria-label={`Registar pagamento de ${name}`}>{saving && <Loader2 className="w-4 h-4 animate-spin" />}Registar pagamento</Button>
+    </div>
+  );
+};
 
 const EditPedidoForm = ({ pedido, run, onSaved }: { pedido: Pedido; run: Run; onSaved: () => void }) => {
   const [f, setF] = useState<EditState>(() => toEditState(pedido));

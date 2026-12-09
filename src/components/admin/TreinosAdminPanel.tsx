@@ -20,9 +20,6 @@ type Pagamento = Tables<"treino_pagamentos">;
 
 const fmtDate = (d: string) => new Date(d + (d.length === 10 ? "T00:00:00" : "")).toLocaleDateString("pt-PT");
 const addMin = (t: string, m: number) => { const [h, mi] = t.split(":").map(Number); const x = h * 60 + mi + m; return `${String(Math.floor(x / 60) % 24).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`; };
-const Stat = ({ label, value }: { label: string; value: string | number }) => (
-  <div className="bg-card border border-border rounded-xl p-4"><p className="text-xs uppercase tracking-wider text-muted-foreground">{label}</p><p className="font-heading font-bold text-2xl text-foreground mt-1">{value}</p></div>
-);
 
 async function fetchAll<T>(table: "treino_pedidos" | "treino_packs" | "treino_sessoes" | "treino_pagamentos") {
   const out: T[] = []; let from = 0;
@@ -65,9 +62,6 @@ const TreinosAdminPanel = () => {
   };
 
   const today = new Date().toISOString().slice(0, 10);
-  const totalRecebido = pagamentos.reduce((s, p) => s + Number(p.valor), 0);
-  const porReceber = packs.reduce((s, pk) => s + packStats(pk).falta, 0);
-  const packsAtivos = packs.filter((pk) => packStats(pk).rest > 0);
   const proximas = sessoes.filter((s) => s.estado === "agendado" && s.data >= today).sort((a, b) => (a.data + a.hora_inicio).localeCompare(b.data + b.hora_inicio));
 
   const exportar = async () => {
@@ -110,16 +104,6 @@ const TreinosAdminPanel = () => {
         </Button>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-        <Stat label="Pedidos pendentes" value={pedidos.filter((p) => p.estado === "novo").length} />
-        <Stat label="Atletas ativos" value={new Set(packsAtivos.map((k) => k.pedido_id)).size} />
-        <Stat label="Treinos agendados" value={sessoes.filter((s) => s.estado === "agendado").length} />
-        <Stat label="Treinos realizados" value={sessoes.filter((s) => s.estado === "realizado").length} />
-        <Stat label="Packs ativos" value={packsAtivos.length} />
-        <Stat label="Valor recebido" value={eur(totalRecebido)} />
-        <Stat label="Valor por receber" value={eur(porReceber)} />
-      </div>
-
       <div className="bg-card border border-border rounded-xl p-4">
         <p className="font-heading uppercase tracking-wider text-sm text-muted-foreground mb-3 flex items-center gap-2"><CalendarDays className="w-4 h-4 text-primary" />Próximas marcações</p>
         {proximas.length === 0 ? <p className="text-sm text-muted-foreground">Sem marcações agendadas.</p> : (
@@ -129,7 +113,7 @@ const TreinosAdminPanel = () => {
 
       <Tabs defaultValue="pedidos">
         <TabsList className="flex-wrap h-auto">
-          <TabsTrigger value="pedidos">Pedidos de treino</TabsTrigger>
+          <TabsTrigger value="pedidos">Inscrições</TabsTrigger>
           <TabsTrigger value="atletas">Atletas</TabsTrigger>
           <TabsTrigger value="marcacoes">Marcações</TabsTrigger>
           <TabsTrigger value="packs">Packs</TabsTrigger>
