@@ -15,7 +15,7 @@ import TestemunhoFormDialog from "@/components/TestemunhoFormDialog";
 
 import FootcampCountdown from "@/components/FootcampCountdown";
 import { supabase } from "@/integrations/supabase/client";
-import { FOOTCAMP_ENCERRADO } from "@/lib/featureFlags";
+import { FOOTCAMP_ENCERRADO, AUTUMN_CONCLUDED, AUTUMN_STATUS_LABEL } from "@/lib/featureFlags";
 import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
 import { WHATSAPP_URL_FOOTCAMP_INFO } from "@/lib/constants";
 
@@ -131,7 +131,7 @@ const Footcamp = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={FOOTCAMP_ENCERRADO ? "ProTopo Footcamp Outono 2026 | Edição concluída" : "ProTopo Footcamp Outono 2026 | Inscrições Abertas"}
+        title={FOOTCAMP_ENCERRADO ? (AUTUMN_CONCLUDED ? "ProTopo Footcamp Outono 2026 | Edição concluída" : "ProTopo Footcamp Outono 2026 | A decorrer") : "ProTopo Footcamp Outono 2026 | Inscrições Abertas"}
         description={FOOTCAMP_ENCERRADO ? "O ProTopo Footcamp Outono 2026 terminou. Obrigado a todos os atletas, famílias e equipa técnica. Footcamp Outono 2026: 16 a 20 de novembro." : "ProTopo Footcamp — Edição Outono 2026. 16 a 20 de novembro, das 09h00 às 12h30. Treino diferenciado para atletas dos 6 aos 16 anos. Inscrições abertas."}
         ogTitle={FOOTCAMP_ENCERRADO ? "ProTopo Footcamp Outono 2026 — Edição concluída" : "ProTopo Footcamp — Edição Outono 2026"}
         ogDescription={FOOTCAMP_ENCERRADO ? "Obrigado a todos os atletas. Footcamp Outono 2026: 16 a 20 de novembro." : "Treino diferenciado e de excelência. Inscrições abertas para novembro 2026."}
@@ -162,7 +162,7 @@ const Footcamp = () => {
           <div className="animate-fade-in-up">
             <span className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-1.5 rounded-full font-heading font-bold uppercase tracking-[0.2em] text-xs mb-5 shadow-lg">
               <span className="w-2 h-2 rounded-full bg-primary-foreground animate-pulse" />
-              {FOOTCAMP_ENCERRADO ? "Footcamp Outono 2026 concluído" : "Inscrições Abertas · Edição Outono 2026"}
+              {FOOTCAMP_ENCERRADO ? AUTUMN_STATUS_LABEL : "Inscrições Abertas · Edição Outono 2026"}
             </span>
             <h1 className="font-heading font-black text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-6">
               ProTopo
@@ -178,7 +178,7 @@ const Footcamp = () => {
             <div className="flex flex-wrap justify-center gap-2 md:gap-3 max-w-3xl mx-auto mb-4">
               {(FOOTCAMP_ENCERRADO
                 ? [
-                    "✅ Edição concluída",
+                    AUTUMN_CONCLUDED ? (AUTUMN_CONCLUDED ? "✅ Edição concluída" : "🔒 Inscrições encerradas") : "🍂 A decorrer",
                     "🍂 Footcamp Outono 2026 · 16 a 20 nov",
                     "👕 Kit para novos inscritos",
                     "⚽ Dos 6 aos 16 anos",
@@ -391,7 +391,7 @@ const Footcamp = () => {
               </h2>
               <p className="text-muted-foreground">
                 {FOOTCAMP_ENCERRADO
-                  ? "Valores praticados no Footcamp Outono 2026 (edição concluída). As condições do Footcamp Outono 2026 serão anunciadas em breve."
+                  ? "Valores praticados no Footcamp Outono 2026. As inscrições para esta edição estão encerradas."
                   : "80€ por atleta pela semana completa."}
               </p>
             </div>
@@ -553,7 +553,7 @@ const Footcamp = () => {
           <AnimateOnScroll>
             <div className="max-w-3xl mx-auto text-center bg-card border border-border rounded-2xl p-8 md:p-12">
               <p className="text-primary font-heading font-semibold uppercase tracking-[0.25em] text-sm mb-4">
-                {FOOTCAMP_ENCERRADO ? "✅ Edição concluída" : "📝 Inscrição e pagamento"}
+                {FOOTCAMP_ENCERRADO ? (AUTUMN_CONCLUDED ? "✅ Edição concluída" : "🔒 Inscrições encerradas") : "📝 Inscrição e pagamento"}
               </p>
               <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4">
                 {FOOTCAMP_ENCERRADO ? (

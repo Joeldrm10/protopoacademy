@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
 import FootcampSignupForm from "@/components/FootcampSignupForm";
 import FootcampInfoSection from "@/components/FootcampInfoSection";
-import { SHOW_INDIVIDUAL_GROUP_TRAININGS, FOOTCAMP_ENCERRADO } from "@/lib/featureFlags";
+import { SHOW_INDIVIDUAL_GROUP_TRAININGS, FOOTCAMP_ENCERRADO, AUTUMN_STATUS_LABEL } from "@/lib/featureFlags";
 import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
 
 const Marcar = () => {
@@ -93,14 +93,13 @@ const Marcar = () => {
                 <CalendarX className="w-7 h-7 text-primary" />
               </div>
               <span className="inline-block bg-primary/10 border border-primary/20 text-primary px-4 py-1.5 rounded-full font-heading font-semibold uppercase tracking-[0.2em] text-xs mb-4">
-                Footcamp Outono 2026 concluído
+                {AUTUMN_STATUS_LABEL}
               </span>
               <h1 className="font-heading font-bold text-3xl md:text-5xl mb-4 text-foreground">
                 Inscrições <span className="text-gradient-gold">encerradas</span>
               </h1>
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
-                As inscrições para o ProTopo Footcamp Outono 2026 já terminaram. O Footcamp Outono 2026 (16 a 20 de novembro) já foi anunciado —
-                os pormenores e as inscrições serão divulgados em breve.
+                O Footcamp Outono 2026 já está a decorrer e as inscrições para esta edição encontram-se encerradas. Obrigado a todos os atletas e famílias pela confiança!
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                 <a
@@ -110,13 +109,13 @@ const Marcar = () => {
                   className="group inline-flex items-center justify-center gap-2 bg-[#25D366] text-white w-full sm:w-auto px-8 py-4 rounded-lg font-heading font-bold text-sm md:text-base uppercase tracking-wider hover:opacity-90 transition-all shadow-lg text-center"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Receber novidades
+                  Pedir informações
                 </a>
                 <Link
                   to="/footcamp"
                   className="group inline-flex items-center justify-center gap-2 border border-primary/40 text-foreground w-full sm:w-auto px-8 py-4 rounded-lg font-heading font-bold text-sm md:text-base uppercase tracking-wider hover:bg-primary/10 hover:border-primary transition-all"
                 >
-                  Ver a edição 2026
+                  Ver informações
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>

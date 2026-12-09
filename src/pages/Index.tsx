@@ -17,7 +17,7 @@ import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
 
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
-import { SHOW_INDIVIDUAL_GROUP_TRAININGS, FOOTCAMP_ENCERRADO } from "@/lib/featureFlags";
+import { SHOW_INDIVIDUAL_GROUP_TRAININGS, FOOTCAMP_ENCERRADO, AUTUMN_CONCLUDED, AUTUMN_MAIN_MESSAGE } from "@/lib/featureFlags";
 
 const Index = () => {
   const location = useLocation();
@@ -47,23 +47,23 @@ const Index = () => {
       <HeroSection />
       {/* Anúncio Footcamp Outono 2026 (sem inscrições abertas) — usa o vídeo promocional existente */}
       <VideoSection
-        badge="Inscrições abertas"
+        badge={AUTUMN_CONCLUDED ? "Edição concluída" : "🍂 Footcamp Outono 2026 — A decorrer!"}
         title={<>🍂 Footcamp <span className="text-gradient-gold">Outono 2026</span></>}
-        description="Uma semana para evoluir, aprender e viver o futebol ao máximo!"
+        description={AUTUMN_MAIN_MESSAGE}
         extra={
           <div className="mt-6 flex flex-col gap-3 items-center md:items-start">
             <span className="inline-flex items-center gap-2 bg-card border border-primary/30 text-foreground px-4 py-2 rounded-lg font-heading font-bold uppercase tracking-wider text-sm">
               <CalendarDays className="w-4 h-4 text-primary" /> 16 a 20 de novembro | 9h00 às 12h30
             </span>
             <span className="inline-flex items-center gap-2 text-primary font-heading font-semibold uppercase tracking-[0.15em] text-xs">
-              <Sparkles className="w-4 h-4" /> 80€ por atleta · Lanche incluído
+              <Sparkles className="w-4 h-4" /> Inscrições encerradas
             </span>
           </div>
         }
         cta={
           <div className="flex flex-wrap gap-3">
-            <Link to="/marcar?tipo=footcamp" className="inline-flex items-center gap-2 bg-gradient-gold text-primary-foreground px-6 py-3 rounded-lg font-heading font-bold uppercase">Inscrever agora</Link>
-            <Link to="/footcamp" className="inline-flex items-center gap-2 border border-primary text-foreground px-6 py-3 rounded-lg font-heading font-bold uppercase">Ver informações</Link>
+            <Link to="/footcamp" className="inline-flex items-center gap-2 bg-gradient-gold text-primary-foreground px-6 py-3 rounded-lg font-heading font-bold uppercase">Ver informações</Link>
+            <Link to="/sobre" className="inline-flex items-center gap-2 border border-primary text-foreground px-6 py-3 rounded-lg font-heading font-bold uppercase">Conhecer a ProTopo</Link>
           </div>
         }
       />

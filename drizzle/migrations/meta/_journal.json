@@ -15,6 +15,13 @@
       "when": 1794052030109,
       "tag": "0001_autumn_insurance_confirmation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796832847535,
+      "tag": "0002_close_autumn_registrations",
+      "breakpoints": true
     }
   ]
 }

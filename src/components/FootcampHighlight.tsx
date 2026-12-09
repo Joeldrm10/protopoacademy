@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 import footcampHero from "@/assets/footcamp-hero.jpg";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
-import { FOOTCAMP_ENCERRADO } from "@/lib/featureFlags";
+import { FOOTCAMP_ENCERRADO, AUTUMN_EDITION_SHORT } from "@/lib/featureFlags";
 
 const highlights = FOOTCAMP_ENCERRADO
   ? [
-      { icon: "✅", label: "Edição concluída" },
+      { icon: "✅", label: AUTUMN_EDITION_SHORT },
       { icon: "🔜", label: "Outono 2026 · 16 a 20 nov" },
       { icon: "⚽", label: "Dos 6 aos 16 anos" },
       { icon: "🎁", label: "Kit para novos inscritos" },
