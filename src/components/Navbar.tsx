@@ -104,6 +104,7 @@ const Navbar = () => {
     { label: "Início", href: "/" },
     // "Serviços" temporariamente removido — reativar quando SHOW_INDIVIDUAL_GROUP_TRAININGS = true
     ...(SHOW_INDIVIDUAL_GROUP_TRAININGS ? [{ label: "Serviços", href: "/servicos" }] : []),
+    { label: "Treinos Individuais", href: "/treinos-individuais" },
     { label: "Galeria", href: "/galeria" },
     { label: "Footcamp", href: "/footcamp" },
     { label: "Sobre", href: "/sobre" },

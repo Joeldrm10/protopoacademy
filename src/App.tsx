@@ -14,6 +14,7 @@ import Contacto from "./pages/Contacto.tsx";
 import Educacao from "./pages/Educacao.tsx";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade.tsx";
 import TermosCondicoes from "./pages/TermosCondicoes.tsx";
+import TreinosIndividuais from "./pages/TreinosIndividuais.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/servicos" element={<Servicos />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/treinos-individuais" element={<TreinosIndividuais />} />
           <Route path="/educacao" element={<Educacao />} />
           <Route path="/politica-privacidade" element={<PoliticaPrivacidade />} />
           <Route path="/termos-condicoes" element={<TermosCondicoes />} />

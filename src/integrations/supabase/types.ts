@@ -190,6 +190,215 @@ export type Database = {
         }
         Relationships: []
       }
+      treino_packs: {
+        Row: {
+          atletas: number
+          created_at: string
+          descricao: string | null
+          id: string
+          pedido_id: string
+          tipo: string
+          treinos_adquiridos: number
+          valor_total: number
+        }
+        ComputedFields: never
+        Insert: {
+          atletas: number
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          pedido_id: string
+          tipo: string
+          treinos_adquiridos?: number
+          valor_total?: number
+        }
+        Update: {
+          atletas?: number
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          pedido_id?: string
+          tipo?: string
+          treinos_adquiridos?: number
+          valor_total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treino_packs_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "treino_pedidos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      treino_pagamentos: {
+        Row: {
+          created_at: string
+          data: string
+          id: string
+          metodo: string | null
+          notas: string | null
+          pack_id: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data?: string
+          id?: string
+          metodo?: string | null
+          notas?: string | null
+          pack_id: string
+          valor: number
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          id?: string
+          metodo?: string | null
+          notas?: string | null
+          pack_id?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treino_pagamentos_pack_id_fkey"
+            columns: ["pack_id"]
+            isOneToOne: false
+            referencedRelation: "treino_packs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      treino_pedidos: {
+        Row: {
+          atletas: number | null
+          clube: string | null
+          created_at: string
+          data_nascimento: string
+          disponibilidade: NonNullable<Json>
+          disponibilidade_notas: string | null
+          email: string | null
+          encarregado: string | null
+          estado: string
+          grupo_formado: string | null
+          id: string
+          nome_atleta: string
+          notas_internas: string | null
+          objetivos: string[]
+          objetivos_texto: string | null
+          pack: string | null
+          posicoes: string[]
+          privacidade: boolean
+          telemovel: string
+          valor_estimado: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          atletas?: number | null
+          clube?: string | null
+          created_at?: string
+          data_nascimento: string
+          disponibilidade?: NonNullable<Json>
+          disponibilidade_notas?: string | null
+          email?: string | null
+          encarregado?: string | null
+          estado?: string
+          grupo_formado?: string | null
+          id?: string
+          nome_atleta: string
+          notas_internas?: string | null
+          objetivos?: string[]
+          objetivos_texto?: string | null
+          pack?: string | null
+          posicoes?: string[]
+          privacidade: boolean
+          telemovel: string
+          valor_estimado?: number | null
+        }
+        Update: {
+          atletas?: number | null
+          clube?: string | null
+          created_at?: string
+          data_nascimento?: string
+          disponibilidade?: NonNullable<Json>
+          disponibilidade_notas?: string | null
+          email?: string | null
+          encarregado?: string | null
+          estado?: string
+          grupo_formado?: string | null
+          id?: string
+          nome_atleta?: string
+          notas_internas?: string | null
+          objetivos?: string[]
+          objetivos_texto?: string | null
+          pack?: string | null
+          posicoes?: string[]
+          privacidade?: boolean
+          telemovel?: string
+          valor_estimado?: number | null
+        }
+        Relationships: []
+      }
+      treino_sessoes: {
+        Row: {
+          created_at: string
+          data: string
+          estado: string
+          hora_fim: string
+          hora_inicio: string
+          id: string
+          local: string | null
+          observacoes: string | null
+          pack_id: string | null
+          pedido_id: string
+          treinador: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data: string
+          estado?: string
+          hora_fim: string
+          hora_inicio: string
+          id?: string
+          local?: string | null
+          observacoes?: string | null
+          pack_id?: string | null
+          pedido_id: string
+          treinador: string
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          estado?: string
+          hora_fim?: string
+          hora_inicio?: string
+          id?: string
+          local?: string | null
+          observacoes?: string | null
+          pack_id?: string | null
+          pedido_id?: string
+          treinador?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "treino_sessoes_pack_id_fkey"
+            columns: ["pack_id"]
+            isOneToOne: false
+            referencedRelation: "treino_packs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treino_sessoes_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "treino_pedidos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -223,6 +432,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      treino_preco: {
+        Args: { _atletas: number; _pack: string }
+        Returns: number
       }
     }
     Enums: {

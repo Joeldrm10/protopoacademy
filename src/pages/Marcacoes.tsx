@@ -26,6 +26,7 @@ import {
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
+import TreinosAdminPanel from "@/components/admin/TreinosAdminPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TestemunhosPanel from "@/components/admin/TestemunhosPanel";
 import ExportMarcacoesExcel from "@/components/admin/ExportMarcacoesExcel";
@@ -503,6 +504,7 @@ const Marcacoes = () => {
             <Tabs defaultValue="marcacoes" className="w-full">
               <TabsList className="mb-6">
                 <TabsTrigger value="marcacoes">Marcações</TabsTrigger>
+                <TabsTrigger value="treinos">Treinos Individuais</TabsTrigger>
                 <TabsTrigger value="testemunhos">Testemunhos</TabsTrigger>
               </TabsList>
 
@@ -1184,6 +1186,10 @@ const Marcacoes = () => {
 
               </>
             )}
+            </TabsContent>
+
+            <TabsContent value="treinos" className="mt-0">
+              <TreinosAdminPanel />
             </TabsContent>
 
             <TabsContent value="testemunhos" className="mt-0">
