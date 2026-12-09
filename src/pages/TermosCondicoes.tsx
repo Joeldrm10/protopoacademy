@@ -23,22 +23,23 @@ const TermosCondicoes = () => {
         <div className="space-y-10 text-foreground/90 leading-relaxed">
           <section>
             <p className="text-muted-foreground">
-              Os presentes Termos e Condições aplicam-se a todos os utilizadores que efetuem a inscrição no Footcamp Outono 2026 da ProTopo Academy. Ao submeter o formulário de inscrição, o utilizador declara que leu, compreendeu e aceita as condições abaixo descritas.
+              Os presentes Termos e Condições aplicam-se aos pedidos de treinos personalizados e às inscrições nos Footcamps da ProTopo Academy. Ao submeter um formulário, o utilizador declara que leu, compreendeu e aceita as condições aplicáveis ao respetivo serviço.
             </p>
           </section>
 
           <section>
             <h2 className="font-heading font-bold text-2xl mb-3 text-foreground">1. Inscrições</h2>
             <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-              <li>A inscrição é efetuada através do formulário disponibilizado pela ProTopo Academy.</li>
-              <li>O envio do formulário <strong className="text-foreground">não garante automaticamente a vaga</strong>.</li>
-              <li>A inscrição apenas fica confirmada após validação da disponibilidade, contacto da equipa ProTopo e confirmação do pagamento.</li>
-              <li>As vagas são limitadas e atribuídas por ordem de confirmação.</li>
+              <li>O pedido ou inscrição é efetuado através do formulário disponibilizado pela ProTopo Academy.</li>
+              <li>O envio do formulário <strong className="text-foreground">não garante automaticamente uma marcação ou vaga</strong>.</li>
+              <li>A confirmação depende da validação da disponibilidade e do contacto da equipa ProTopo; quando aplicável, também da confirmação do pagamento.</li>
+              <li>Os treinos podem ser individuais (1 atleta) ou em grupos de 2 a 5 atletas, com uma sessão ou packs de 5 e 10 treinos.</li>
+              <li>Nos Footcamps, as vagas são limitadas e atribuídas por ordem de confirmação.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="font-heading font-bold text-2xl mb-3 text-foreground">Condições do Outono 2026</h2>
+            <h2 className="font-heading font-bold text-2xl mb-3 text-foreground">Histórico: condições do Footcamp Outono 2026</h2>
             <p className="text-muted-foreground">16 a 20 de novembro de 2026, das 09h00 às 12h30, no Clube Atlético Ouriense — Campo da Caridade, Ourém. Participação: 80€. Desconto de irmãos: 10% sobre o valor total da inscrição, incluindo o seguro anual, quando aplicável, após validação bidirecional. Kit oficial oferecido aos atletas que se inscrevem pela primeira vez na ProTopo Academy: T-shirt oficial, calções, meias e saco. Lanche diário: barras, água e fruta. Balneários disponíveis para os atletas se equiparem e tomarem banho com água quente após os treinos. As condições e documentos da edição de verão mantêm-se inalterados para as inscrições antigas.</p>
           </section>
           <section>
@@ -46,12 +47,13 @@ const TermosCondicoes = () => {
             <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
               <li>Os pagamentos podem ser efetuados pelos métodos disponibilizados pela ProTopo Academy.</li>
               <li>Após a inscrição, a equipa entrará em contacto para fornecer os dados necessários.</li>
-              <li>A vaga apenas fica garantida após confirmação do pagamento.</li>
+              <li>Nos Footcamps, a vaga apenas fica garantida após confirmação do pagamento.</li>
+              <li>Nos pedidos de treino, não é solicitado qualquer pagamento no momento do envio do formulário.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="font-heading font-bold text-2xl mb-3 text-foreground">3. Seguro Desportivo</h2>
+            <h2 className="font-heading font-bold text-2xl mb-3 text-foreground">3. Seguro Desportivo nos Footcamps</h2>
             <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
               <li>O seguro é <strong className="text-foreground">obrigatório</strong> para todos os participantes.</li>
               <li>O seguro anual custa 10€ apenas quando é necessário um novo seguro.</li>
@@ -62,8 +64,7 @@ const TermosCondicoes = () => {
           <section>
             <h2 className="font-heading font-bold text-2xl mb-3 text-foreground">4. Menores de Idade</h2>
             <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-              <li>Todos os participantes são menores de idade.</li>
-              <li>A inscrição deve ser efetuada ou autorizada pelo respetivo encarregado de educação.</li>
+              <li>Os pedidos e inscrições de participantes menores de idade devem ser efetuados ou autorizados pelo respetivo encarregado de educação.</li>
               <li>A ProTopo Academy poderá solicitar confirmação da autorização sempre que necessário.</li>
             </ul>
           </section>

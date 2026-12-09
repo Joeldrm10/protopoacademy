@@ -1,3 +1,9 @@
+# Nova fase: treinos personalizados
+- [x] Atualizar página inicial, barra de anúncios e navegação para treinos individuais e grupos até 5 atletas.
+- [x] Uniformizar “Uma sessão”, modalidades e textos globais sem alterar preços ou regras.
+- [x] Preservar Footcamps concluídos numa área de edições anteriores e rever CTAs/SEO em todas as páginas.
+- [x] Verificar marcações e apresentação em 390/750/1024/1280/1440px, sem alterar dados nem publicar; 52 testes passaram, navegação e simulador confirmados no navegador, sem erros ou overflow.
+
 # Integração dos Treinos Individuais
 - [x] Guardar uma única vez e abrir WhatsApp com o resumo completo, mantendo uma ligação de retoma sem duplicar pedidos.
 - [x] Completar pesquisa, filtros, consulta/edição, estados, pagamentos, observações e exportação no Admin separado dos Footcamps.

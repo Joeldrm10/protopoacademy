@@ -2,36 +2,32 @@ import { User, Users, CheckCircle, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimateOnScroll from "./AnimateOnScroll";
 
-const SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSehTziF9gbt6HgIV9hIP6ai7E6jUUXYAH1_NkifcbQSoZ-beA/viewform";
-
 const services = [
   {
     icon: User,
-    title: "Treino Individual",
-    tipo: "individual",
-    price: "Desde 25€",
-    priceUnit: "/sessão",
-    description: "Acompanhamento personalizado para atletas dos 6 aos 16 anos que querem evoluir de forma focada, com treinos adaptados a cada faixa etária.",
+    title: "Treino individual",
+    atletas: 1,
+    participants: "1 atleta",
+    description: "Acompanhamento personalizado, direcionado para as necessidades, características e objetivos de cada atleta.",
     benefits: [
-      "Plano 100% adaptado ao atleta",
+      "Desenvolvimento técnico e físico",
       "Atenção exclusiva do treinador",
-      "Foco técnico, físico e mental",
-      "Evolução rápida e mensurável",
+      "Treino adaptado aos objetivos do atleta",
+      "Acompanhamento próximo da evolução",
     ],
     featured: true,
   },
   {
     icon: Users,
-    title: "Treino em Grupo",
-    tipo: "grupo",
-    price: "Sob consulta",
-    priceUnit: "",
-    description: "Treinos em grupo para atletas dos 6 aos 16 anos, promovendo evolução, competitividade e espírito de equipa, com exercícios ajustados a cada faixa etária.",
+    title: "Treino em pequenos grupos",
+    atletas: 2,
+    participants: "2 a 5 atletas",
+    description: "Sessões de 2 a 5 atletas, que permitem trabalhar competências individuais num contexto de interação, oposição e tomada de decisão.",
     benefits: [
-      "Máximo 6 atletas por grupo",
-      "Trabalhos dinâmicos e jogos reais",
-      "Ambiente competitivo e motivador",
-      "Desenvolve o espírito de equipa",
+      "Grupos reduzidos até 5 atletas",
+      "Interação, oposição e decisão",
+      "Desenvolvimento técnico e físico",
+      "Acompanhamento personalizado",
     ],
     featured: false,
   },
@@ -52,7 +48,7 @@ const ServicesSection = () => {
             Os nossos <span className="text-gradient-gold">treinos</span>
           </h2>
           <p className="text-body text-muted-foreground max-w-2xl mx-auto">
-            Treinos para atletas dos 6 aos 16 anos. Escolhe o formato que melhor se adapta aos teus objetivos e começa a evoluir hoje.
+            Escolhe entre acompanhamento individual ou sessões em pequenos grupos, sempre com foco nos objetivos e na evolução de cada atleta.
           </p>
         </AnimateOnScroll>
 
@@ -98,9 +94,9 @@ const ServicesSection = () => {
                   </span>
                 </div>
 
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="font-heading font-bold text-2xl text-primary">{service.price}</span>
-                  {service.priceUnit && <span className="text-muted-foreground text-sm">{service.priceUnit}</span>}
+                <div className="flex items-baseline gap-2 mb-4">
+                  <service.icon className="w-5 h-5 text-primary" />
+                  <span className="font-heading font-bold text-xl text-primary">{service.participants}</span>
                 </div>
 
                 <p className="text-muted-foreground text-base leading-relaxed mb-8">
@@ -117,14 +113,14 @@ const ServicesSection = () => {
                 </ul>
 
                 <Link
-                  to={`/marcar?tipo=${service.tipo}`}
+                  to={`/treinos-individuais?atletas=${service.atletas}#questionario`}
                   className={`group/btn inline-flex items-center justify-center gap-2 w-full py-4 rounded-lg font-heading font-bold uppercase tracking-wider transition-all duration-300 text-base ${
                     service.featured
                       ? "bg-gradient-gold text-primary-foreground hover:opacity-90 shadow-lg"
                       : "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                   }`}
                 >
-                  Marca já o teu treino
+                  Marcar treino
                   <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
               </div>

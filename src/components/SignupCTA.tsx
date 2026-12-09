@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import AnimateOnScroll from "./AnimateOnScroll";
-
-const SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSehTziF9gbt6HgIV9hIP6ai7E6jUUXYAH1_NkifcbQSoZ-beA/viewform";
 
 const SignupCTA = () => {
   return (
@@ -11,21 +10,19 @@ const SignupCTA = () => {
         <AnimateOnScroll>
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-headline mb-4 text-foreground">
-              Garante já a tua vaga nos{" "}
+              Eleva o teu jogo com{" "}
               <span className="text-gradient-gold">treinos personalizados</span>
             </h2>
             <p className="text-body text-muted-foreground mb-10 max-w-xl mx-auto">
-              Vagas limitadas. Inscreve-te agora e começa a tua evolução.
+              Treinos individuais ou em pequenos grupos de até 5 atletas, adaptados aos teus objetivos.
             </p>
-            <a
-              href={SIGNUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/treinos-individuais#questionario"
               className="group inline-flex items-center gap-3 bg-gradient-gold text-primary-foreground px-12 py-5 rounded-xl font-heading font-bold text-lg uppercase tracking-wider hover:opacity-90 hover:scale-[1.02] transition-all duration-300 shadow-xl hover:shadow-2xl"
             >
-              Inscrever agora
+              Marcar treino
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
           </div>
         </AnimateOnScroll>
       </div>

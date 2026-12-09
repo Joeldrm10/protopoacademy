@@ -15,6 +15,7 @@ import Educacao from "./pages/Educacao.tsx";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade.tsx";
 import TermosCondicoes from "./pages/TermosCondicoes.tsx";
 import TreinosIndividuais from "./pages/TreinosIndividuais.tsx";
+import EdicoesAnteriores from "./pages/EdicoesAnteriores.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 
@@ -37,6 +38,7 @@ const App = () => (
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/treinos-individuais" element={<TreinosIndividuais />} />
           <Route path="/educacao" element={<Educacao />} />
+          <Route path="/edicoes-anteriores" element={<EdicoesAnteriores />} />
           <Route path="/politica-privacidade" element={<PoliticaPrivacidade />} />
           <Route path="/termos-condicoes" element={<TermosCondicoes />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

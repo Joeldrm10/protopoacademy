@@ -5,8 +5,7 @@ import SEO from "@/components/SEO";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
-import { FOOTCAMP_ENCERRADO } from "@/lib/featureFlags";
+
 
 import galleryCover from "@/assets/gallery-cover.jpg";
 import galleryCones from "@/assets/gallery-cones.jpg";
@@ -93,9 +92,9 @@ const Galeria = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <SEO
         title="Galeria | ProTopo Academy"
-        description="Vê momentos reais dos treinos e da evolução dos nossos atletas."
-        ogTitle="Galeria ProTopo Academy"
-        ogDescription="Momentos de treino, evolução e dedicação."
+        description="Fotografias reais dos treinos individuais, pequenos grupos e edições anteriores dos Footcamps ProTopo Academy."
+        ogTitle="Galeria de treinos | ProTopo Academy"
+        ogDescription="Momentos reais de treino, acompanhamento e evolução dos atletas ProTopo."
         ogImage="/og/galeria.jpg"
         path="/galeria"
       />
@@ -141,36 +140,18 @@ const Galeria = () => {
           <AnimateOnScroll>
             <div className="mt-20 max-w-2xl mx-auto text-center bg-card/50 border border-border rounded-2xl p-8 md:p-12">
               <h2 className="font-heading font-bold text-3xl md:text-4xl mb-3">
-                {FOOTCAMP_ENCERRADO ? (
-                  <>Footcamp <span className="text-gradient-gold">Outono 2026</span> a chegar</>
-                ) : (
-                  <>Queres participar no <span className="text-gradient-gold">Footcamp</span>?</>
-                )}
+                Preparado para o teu <span className="text-gradient-gold">próximo treino?</span>
               </h2>
               <p className="text-muted-foreground mb-6">
-                {FOOTCAMP_ENCERRADO
-                  ? "O Footcamp Verão 2026 já terminou. Obrigado a todos os atletas!"
-                  : "Garante já a vaga do teu atleta para o Footcamp Outono 2026."}
+                Escolhe treino individual ou em pequenos grupos de até 5 atletas e define os objetivos da tua próxima sessão.
               </p>
-              {FOOTCAMP_ENCERRADO ? (
-                <a
-                  href={WHATSAPP_URL_PROXIMA_EDICAO}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 bg-gradient-gold text-primary-foreground px-8 py-4 rounded-lg font-heading font-bold uppercase tracking-wider hover:opacity-90 transition-all duration-300 shadow-lg"
-                >
-                  Receber novidades
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </a>
-              ) : (
-                <Link
-                  to="/marcar?tipo=footcamp"
-                  className="group inline-flex items-center gap-3 bg-gradient-gold text-primary-foreground px-8 py-4 rounded-lg font-heading font-bold uppercase tracking-wider hover:opacity-90 transition-all duration-300 shadow-lg"
-                >
-                  Inscrever Footcamp
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              )}
+              <Link
+                to="/treinos-individuais#questionario"
+                className="group inline-flex items-center gap-3 bg-gradient-gold text-primary-foreground px-8 py-4 rounded-lg font-heading font-bold uppercase tracking-wider hover:opacity-90 transition-all duration-300 shadow-lg"
+              >
+                Marcar treino
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </AnimateOnScroll>
         </div>

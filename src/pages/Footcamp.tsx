@@ -170,7 +170,7 @@ const Footcamp = () => {
             </h1>
             <p className="text-foreground/90 text-lg md:text-2xl max-w-2xl mx-auto font-body leading-relaxed mb-6">
               {FOOTCAMP_ENCERRADO
-                ? "A edição Outono 2026 terminou a 31 de julho. Obrigado a todos os atletas, famílias e equipa técnica que fizeram parte desta edição."
+                ? "A edição Outono 2026 terminou a 20 de novembro. Obrigado a todos os atletas, famílias e equipa técnica que fizeram parte desta edição."
                 : "Evolui este outono com treinos intensivos, competição e experiências únicas para atletas dos 6 aos 16 anos."}
             </p>
 

@@ -186,7 +186,7 @@ const TreinoRequestForm = () => {
 
       <Section n={5} title="Modalidade de treino">
         <div className="grid sm:grid-cols-3 gap-2">
-          {[["1", "Treino individual — 1 atleta"], ["2", "Grupo de 2 atletas"], ["3", "Grupo de 3 atletas"], ["4", "Grupo de 4 atletas"], ["5", "Grupo de 5 atletas"]].map(([v, l]) => (
+          {[["1", "Treino individual — 1 atleta"], ["2", "Treino em grupo — 2 atletas"], ["3", "Treino em grupo — 3 atletas"], ["4", "Treino em grupo — 4 atletas"], ["5", "Treino em grupo — 5 atletas"]].map(([v, l]) => (
             <Chip key={v} active={atletas === v} onClick={() => setAtletas(v)}>{l}</Chip>
           ))}
         </div>

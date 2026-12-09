@@ -2,7 +2,7 @@ export type PackTipo = "avulso" | "pack5" | "pack10";
 
 export const PRECO_POR_ATLETA: Record<number, number> = { 1: 20, 2: 18, 3: 16, 4: 14, 5: 12 };
 export const PACKS: { value: PackTipo; label: string; sessoes: number; desconto: number }[] = [
-  { value: "avulso", label: "Treino avulso", sessoes: 1, desconto: 0 },
+  { value: "avulso", label: "Uma sessão", sessoes: 1, desconto: 0 },
   { value: "pack5", label: "Pack de 5 treinos", sessoes: 5, desconto: 0.15 },
   { value: "pack10", label: "Pack de 10 treinos", sessoes: 10, desconto: 0.2 },
 ];
@@ -66,7 +66,7 @@ export function buildTreinoWhatsAppMessage(data: TreinoWhatsAppData) {
   const fallback = (value: string) => value.trim() || "Não indicado";
   const nascimento = data.nascimento ? new Date(`${data.nascimento}T00:00:00`).toLocaleDateString("pt-PT") : "Não indicada";
   const modalidade = data.atletas
-    ? `${data.atletas === 1 ? "Treino individual — 1 atleta" : `Grupo de ${data.atletas} atletas`}${data.atletas > 1 && data.grupo === "formado" ? " — grupo já formado" : data.atletas > 1 && data.grupo === "informacoes" ? " — pretende informações sobre o grupo" : ""}`
+    ? `${data.atletas === 1 ? "Treino individual — 1 atleta" : `Treino em grupo — ${data.atletas} atletas`}${data.atletas > 1 && data.grupo === "formado" ? " — grupo já formado" : data.atletas > 1 && data.grupo === "informacoes" ? " — pretende informações sobre o grupo" : ""}`
     : "Não indicada";
   const valor = data.atletas && data.pack ? eur(treinoPreco(data.atletas, data.pack).total) : "A definir";
   const disp = formatDisponibilidade(data.disponibilidade) || "Não indicados";

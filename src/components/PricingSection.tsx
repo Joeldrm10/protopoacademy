@@ -4,7 +4,7 @@ import { WHATSAPP_URL_PLANOS as WHATSAPP_URL } from "@/lib/constants";
 
 const plans = [
   {
-    name: "Sessão Avulso",
+    name: "Uma sessão",
     price: "Desde 25€",
     unit: "/sessão",
     description: "Treino individual ou em grupo, sem compromisso mensal.",

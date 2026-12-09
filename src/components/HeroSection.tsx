@@ -2,15 +2,13 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 
-
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[560px] flex items-center justify-center overflow-hidden pb-16 md:pb-0">
-      {/* Background image */}
+    <section className="relative min-h-[620px] flex items-center justify-center overflow-hidden pb-16 md:pb-0">
       <div className="absolute inset-0">
         <img
           src={heroBg}
-          alt="ProTopo Academy - Treino de futebol"
+          alt="Atleta em treino personalizado de futebol na ProTopo Academy"
           className="w-full h-full object-cover"
           style={{
             objectPosition: "center top",
@@ -20,9 +18,7 @@ const HeroSection = () => {
         />
       </div>
 
-      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background">
-        {/* Floating gold particles */}
         {[
           { top: "12%", left: "8%", size: "w-1 h-1", dur: "6s", delay: "0s" },
           { top: "22%", left: "82%", size: "w-2 h-2", dur: "8s", delay: "1s" },
@@ -45,40 +41,35 @@ const HeroSection = () => {
         ))}
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center">
+      <div className="relative z-10 container mx-auto px-4 py-16 text-center">
         <div className="animate-fade-in-up">
           <span className="inline-block bg-primary/10 border border-primary/20 text-primary px-4 py-1.5 rounded-full font-heading font-semibold uppercase tracking-[0.2em] text-xs mb-6">
-            Novo · Individual ou em pequenos grupos
+            Treinos individuais · Grupos até 5 atletas
           </span>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase tracking-[0.1em] leading-none mb-6">
-            Treinos Individuais
-            <span className="block text-gradient-gold mt-1">ProTopo</span>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase tracking-[0.06em] md:tracking-[0.1em] leading-[1.02] mb-6 max-w-6xl mx-auto">
+            Eleva o teu jogo
+            <span className="block text-gradient-gold mt-2">ao próximo nível.</span>
           </h1>
-          <p className="text-title text-foreground/90 max-w-2xl mx-auto mb-4">
-            O teu talento. Os teus objetivos. A tua evolução.
-          </p>
-          <p className="text-body text-muted-foreground max-w-2xl mx-auto mb-10">
-            Treinos personalizados e adaptados às necessidades de cada atleta, com foco no desenvolvimento técnico, tático e individual. Evolui o teu jogo com a ProTopo Academy.
+          <p className="text-body text-muted-foreground max-w-3xl mx-auto mb-10 text-base md:text-xl leading-relaxed">
+            Treinos individuais e em pequenos grupos de até 5 atletas, adaptados às necessidades e aos objetivos de cada jogador.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               to="/treinos-individuais#questionario"
               className="group inline-flex items-center justify-center gap-3 bg-gradient-gold text-primary-foreground w-full sm:w-auto px-10 py-5 rounded-lg font-heading font-bold text-lg uppercase tracking-wider hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
-              Quero treinar
+              Marcar treino
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              to="/treinos-individuais#precos"
+              to="/treinos-individuais"
               className="inline-flex items-center justify-center gap-2 border border-primary/40 text-foreground w-full sm:w-auto px-8 py-5 rounded-lg font-heading font-bold uppercase tracking-wider hover:bg-primary/10 hover:border-primary transition-all duration-300"
             >
-              Consultar preços
+              Conhecer os treinos
             </Link>
           </div>
         </div>
       </div>
-
     </section>
   );
 };

@@ -7,13 +7,14 @@ import Footer from "@/components/Footer";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import PriceSimulator from "@/components/treinos/PriceSimulator";
 import TreinoRequestForm from "@/components/treinos/TreinoRequestForm";
+import ServicesSection from "@/components/ServicesSection";
 
 const features = [
   { icon: Clock, title: "60 minutos", text: "Sessões focadas e intensas." },
   { icon: Users, title: "Até 5 atletas", text: "Individual ou em pequenos grupos." },
   { icon: Target, title: "À medida", text: "Adaptado à idade, posição e objetivos." },
   { icon: TrendingUp, title: "Acompanhamento", text: "Evolução seguida de perto." },
-  { icon: Package, title: "Avulso ou packs", text: "Packs de 5 e 10 treinos com desconto." },
+  { icon: Package, title: "Uma sessão ou packs", text: "Escolhe uma sessão ou packs de 5 e 10 treinos." },
 ];
 
 const TreinosIndividuais = () => {
@@ -39,20 +40,22 @@ const TreinosIndividuais = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="Treinos Individuais | ProTopo Academy" description="Treinos de futebol individuais e em pequenos grupos de até 5 atletas, em Ourém. Sessões de 60 minutos, avulso ou packs de 5 e 10 treinos." path="/treinos-individuais" />
+      <SEO title="Treinos Individuais e em Pequenos Grupos | ProTopo Academy" description="Treinos personalizados de futebol em Ourém para 1 atleta ou grupos de 2 a 5 atletas. Sessões de 60 minutos, uma sessão ou packs de 5 e 10 treinos." ogTitle="Treinos personalizados para elevar o teu jogo" ogDescription="Desenvolvimento técnico, físico, tomada de decisão e acompanhamento personalizado para cada atleta." path="/treinos-individuais" />
       <Navbar />
       <main>
         <section className="pt-28 md:pt-36 pb-14 bg-secondary relative overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
           <div className="container mx-auto px-4 text-center relative">
-            <h1 className="font-heading font-bold uppercase tracking-wider text-4xl md:text-6xl text-foreground">Treinos <span className="text-gradient-gold">Individuais</span></h1>
-            <p className="mt-4 text-lg md:text-xl text-foreground/90 font-heading">O teu talento. Os teus objetivos. A tua evolução.</p>
+            <h1 className="font-heading font-bold uppercase tracking-wider text-4xl md:text-6xl text-foreground">Treinos <span className="text-gradient-gold">Personalizados</span></h1>
+            <p className="mt-4 text-lg md:text-xl text-foreground/90 font-heading">Individuais ou em pequenos grupos de até 5 atletas.</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="#questionario" className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground px-8 py-4 rounded-lg font-heading font-bold uppercase tracking-wider">Quero treinar <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="#questionario" className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground px-8 py-4 rounded-lg font-heading font-bold uppercase tracking-wider">Marcar treino <ArrowRight className="w-4 h-4" /></Link>
               <Link to="#precos" className="inline-flex items-center justify-center gap-2 border border-primary/40 text-foreground px-8 py-4 rounded-lg font-heading font-bold uppercase tracking-wider hover:bg-primary/10">Consultar preços</Link>
             </div>
           </div>
         </section>
+
+        <ServicesSection />
 
         <section className="py-14 container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">

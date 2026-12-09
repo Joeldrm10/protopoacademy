@@ -17,9 +17,9 @@ const Contacto = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Contacto | ProTopo Academy"
-        description="Entra em contacto connosco e marca o teu treino. Resposta rápida via WhatsApp."
-        ogTitle="Contacta a ProTopo Academy"
-        ogDescription="Marca já o teu treino de forma simples e rápida."
+        description="Contacta a ProTopo Academy e marca um treino individual ou em pequeno grupo de até 5 atletas. Resposta via WhatsApp."
+        ogTitle="Marca o teu treino | ProTopo Academy"
+        ogDescription="Confirma disponibilidade e esclarece dúvidas sobre os treinos personalizados."
         ogImage="/og/contacto.jpg"
         path="/contacto"
       />
@@ -27,7 +27,7 @@ const Contacto = () => {
       <PageHero
         title="Fala"
         highlight="connosco"
-        subtitle="Tira dúvidas, confirma disponibilidade e recebe todas as informações sobre o Footcamp Outono 2026."
+        subtitle="Tira dúvidas, confirma disponibilidade e recebe todas as informações sobre os treinos individuais e em pequenos grupos."
         image={heroImg}
         imageMobile={heroImgMobile}
         objectPositionStyle="50% 50%"

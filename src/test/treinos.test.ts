@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { treinoPreco, estadoPagamento, POSICOES, OBJETIVOS, PACK_LABEL, ESTADO_OPCOES, buildTreinoWhatsAppMessage } from "@/lib/treinos";
+import { treinoPreco, estadoPagamento, POSICOES, OBJETIVOS, PACKS, PACK_LABEL, ESTADO_OPCOES, buildTreinoWhatsAppMessage } from "@/lib/treinos";
 
 const tabela: [number, number, number, number][] = [
   [1, 20, 85, 160], [2, 36, 153, 288], [3, 48, 204, 384], [4, 56, 238, 448], [5, 60, 255, 480],
@@ -39,6 +39,10 @@ describe("opções do questionário", () => {
     expect(PACK_LABEL).toEqual({ avulso: "Uma sessão", pack5: "Pack de 5 treinos", pack10: "Pack de 10 treinos" });
   });
 
+  it("apresenta Uma sessão no simulador sem alterar o identificador avulso", () => {
+    expect(PACKS[0]).toMatchObject({ value: "avulso", label: "Uma sessão", sessoes: 1, desconto: 0 });
+  });
+
   it("oferece os cinco estados de gestão pedidos", () => {
     expect(ESTADO_OPCOES).toEqual(["novo", "contactado", "confirmado", "cancelado"]);
   });
@@ -53,7 +57,7 @@ describe("mensagem de WhatsApp do pedido", () => {
       disponibilidadeNotas: "Entrada sujeita a confirmação.", objetivos: ["Potência", "Força"], objetivosTexto: "Melhorar a aceleração.",
       atletas: 2, grupo: "formado", pack: "pack5",
     });
-    for (const text of ["⚽ *PROTOPO ACADEMY*", "*NOVA INSCRIÇÃO — TREINOS INDIVIDUAIS*", "Nome: Atleta Teste", "Data de nascimento: 10/04/2015", "Nome: Encarregado Teste", "Telemóvel: 912345678", "Email: teste@example.com", "Clube atual: Clube Teste", "Posição: Lateral, Médio", "Dias disponíveis: Segunda-feira (18h); Sábado (manhã)", "Componentes que pretende treinar: Potência, Força", "Principais objetivos: Melhorar a aceleração.", "Modalidade: Grupo de 2 atletas — grupo já formado", "Pack escolhido: Pack de 5 treinos", "Valor total: 153", "Informações adicionais: Entrada sujeita a confirmação."]) {
+    for (const text of ["⚽ *PROTOPO ACADEMY*", "*NOVA INSCRIÇÃO — TREINOS INDIVIDUAIS*", "Nome: Atleta Teste", "Data de nascimento: 10/04/2015", "Nome: Encarregado Teste", "Telemóvel: 912345678", "Email: teste@example.com", "Clube atual: Clube Teste", "Posição: Lateral, Médio", "Dias disponíveis: Segunda-feira (18h); Sábado (manhã)", "Componentes que pretende treinar: Potência, Força", "Principais objetivos: Melhorar a aceleração.", "Modalidade: Treino em grupo — 2 atletas — grupo já formado", "Pack escolhido: Pack de 5 treinos", "Valor total: 153", "Informações adicionais: Entrada sujeita a confirmação."]) {
       expect(message).toContain(text);
     }
   });

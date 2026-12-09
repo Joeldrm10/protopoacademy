@@ -38,7 +38,10 @@ const PriceSimulator = () => {
       </div>
 
       <div className="rounded-xl border border-primary/30 bg-secondary p-5 md:p-6 flex flex-col">
-        <p className="text-sm text-muted-foreground">
+        <p className="font-heading font-semibold uppercase tracking-wider text-foreground">
+          {grupo ? `Treino em grupo — ${atletas} atletas` : "Treino individual — 1 atleta"}
+        </p>
+        <p className="text-sm text-muted-foreground mt-1">
           Total {grupo ? `do grupo completo (${atletas} atletas)` : "do atleta"} · {r.sessoes} {r.sessoes === 1 ? "sessão" : "sessões"}
         </p>
         <div className="flex items-baseline gap-3 mt-1 flex-wrap">

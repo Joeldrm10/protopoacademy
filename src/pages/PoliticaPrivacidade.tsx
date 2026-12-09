@@ -24,8 +24,7 @@ const PoliticaPrivacidade = () => {
           <section>
             <p className="text-muted-foreground">
               A tua privacidade é importante para nós. Esta página explica, de forma simples e clara, que
-              dados recolhemos quando efetuas a inscrição no Footcamp da ProTopo Academy, para que servem e quais são os
-              teus direitos.
+              dados recolhemos quando envias um pedido de treino ou uma inscrição num Footcamp da ProTopo Academy, para que servem e quais são os teus direitos.
             </p>
           </section>
 
@@ -34,8 +33,8 @@ const PoliticaPrivacidade = () => {
               1. Que dados recolhemos
             </h2>
             <p className="mb-3 text-muted-foreground">
-              Os dados são recolhidos para inscrições de atletas com idades compreendidas entre os 6 e os 16 anos.
-              Quando preencheres o formulário de inscrição, pedimos apenas o essencial:
+              Os dados são recolhidos em pedidos de treino e inscrições de atletas, incluindo jovens dos 6 aos 16 anos.
+              Quando preencheres um formulário, pedimos apenas a informação necessária para o respetivo serviço:
             </p>
             <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
               <li>Nome</li>
@@ -45,7 +44,8 @@ const PoliticaPrivacidade = () => {
               <li>Dados e contactos do encarregado de educação e contacto de emergência</li>
               <li>Informações médicas, alergias, medicação e restrições alimentares relevantes</li>
               <li>Tamanhos do equipamento, irmãos indicados, participação anterior e situação do seguro</li>
-              <li>Consentimentos e autorização de imagem</li>
+              <li>Consentimentos e autorização de imagem, quando aplicável</li>
+              <li>Nos treinos: disponibilidade, objetivos, número de atletas e pack pretendido</li>
             </ul>
           </section>
 
@@ -54,9 +54,7 @@ const PoliticaPrivacidade = () => {
               2. Para que servem os teus dados
             </h2>
             <p className="text-muted-foreground">
-              Os teus dados são usados <strong className="text-foreground">apenas</strong> para organizar a
-              tua participação no Footcamp e para entrarmos em contacto contigo (por chamada ou WhatsApp) a confirmar a
-              inscrição. Não enviamos publicidade nem usamos os teus dados para qualquer outro fim.
+              Os teus dados são usados <strong className="text-foreground">apenas</strong> para organizar o pedido de treino ou a participação no Footcamp e para entrarmos em contacto contigo (por chamada ou WhatsApp) sobre disponibilidade, confirmação e acompanhamento. Não enviamos publicidade nem usamos os teus dados para qualquer outro fim.
             </p>
           </section>
 
@@ -65,7 +63,7 @@ const PoliticaPrivacidade = () => {
               3. Base legal do tratamento de dados
             </h2>
             <p className="text-muted-foreground">
-              Os dados pessoais são tratados com base no consentimento do utilizador e na necessidade de gestão da inscrição, comunicação com os participantes e organização do Footcamp da ProTopo Academy.
+              Os dados pessoais são tratados com base no consentimento do utilizador e na necessidade de gestão dos pedidos e inscrições, comunicação com os participantes e organização dos serviços da ProTopo Academy.
             </p>
           </section>
 
@@ -85,7 +83,7 @@ const PoliticaPrivacidade = () => {
             </h2>
             <p className="text-muted-foreground">
               Os dados são tratados com medidas de segurança adequadas para proteger a informação
-              pessoal dos utilizadores. Os dados pessoais serão conservados apenas durante o período necessário à gestão da inscrição, participação e acompanhamento relacionado com o Footcamp, sendo posteriormente eliminados, salvo quando exista obrigação legal que imponha a sua conservação por um período superior.
+              pessoal dos utilizadores. Os dados pessoais serão conservados apenas durante o período necessário à gestão do pedido, participação e acompanhamento relacionado com os treinos ou Footcamps, sendo posteriormente eliminados, salvo quando exista obrigação legal que imponha a sua conservação por um período superior.
             </p>
           </section>
 

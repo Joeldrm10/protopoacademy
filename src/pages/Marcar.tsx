@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import { useSearchParams, useLocation, Link } from "react-router-dom";
+import { useSearchParams, useLocation, Link, Navigate } from "react-router-dom";
 import { CalendarX, MessageCircle, ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
@@ -7,15 +7,14 @@ import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
 import FootcampSignupForm from "@/components/FootcampSignupForm";
 import FootcampInfoSection from "@/components/FootcampInfoSection";
-import { SHOW_INDIVIDUAL_GROUP_TRAININGS, FOOTCAMP_ENCERRADO, AUTUMN_STATUS_LABEL } from "@/lib/featureFlags";
+import { FOOTCAMP_ENCERRADO, AUTUMN_STATUS_LABEL } from "@/lib/featureFlags";
 import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
 
 const Marcar = () => {
   const [searchParams] = useSearchParams();
   const location = useLocation();
-  // Treinos individuais/grupo ocultos — força sempre o formulário Footcamp.
-  // Para reativar: SHOW_INDIVIDUAL_GROUP_TRAININGS = true.
-  const isFootcamp = !SHOW_INDIVIDUAL_GROUP_TRAININGS || searchParams.get("tipo") === "footcamp";
+  // O formulário Footcamp mantém o seu endereço histórico; os treinos usam o questionário próprio.
+  const isFootcamp = searchParams.get("tipo") === "footcamp";
 
   const directFormAccess = isFootcamp && location.hash === "#formulario";
 
@@ -70,6 +69,10 @@ const Marcar = () => {
       interactions.forEach((event) => window.removeEventListener(event, stop));
     };
   }, [directFormAccess, location.key]);
+
+  if (!isFootcamp) {
+    return <Navigate to="/treinos-individuais#questionario" replace />;
+  }
 
   // Estado pós-evento: formulário de inscrição desativado.
   if (FOOTCAMP_ENCERRADO) {

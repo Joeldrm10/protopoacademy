@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, X, Menu, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo.png";
-import { WHATSAPP_URL_MARCAR as WHATSAPP_URL, WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
-import { SHOW_INDIVIDUAL_GROUP_TRAININGS, FOOTCAMP_ENCERRADO } from "@/lib/featureFlags";
+import { WHATSAPP_URL_MARCAR as WHATSAPP_URL } from "@/lib/constants";
 import MarqueeBanner from "@/components/MarqueeBanner";
 
 const Navbar = () => {
@@ -75,7 +74,8 @@ const Navbar = () => {
   const isLinkActive = (href: string) => {
     // For full pages like /galeria, /footcamp
     if (href.startsWith("/") && href !== "/") {
-      return location.pathname === href;
+      const [pathname, hash] = href.split("#");
+      return location.pathname === pathname && (hash ? location.hash === `#${hash}` : !location.hash);
     }
     // For home page
     if (href === "/") {
@@ -89,7 +89,7 @@ const Navbar = () => {
     const active = isLinkActive(href);
     const baseClasses = isMobile
       ? "text-xl font-heading font-bold uppercase tracking-wider transition-colors"
-      : "text-sm font-medium uppercase tracking-wider font-heading transition-colors";
+      : "text-xs xl:text-sm font-medium uppercase tracking-wider font-heading transition-colors whitespace-nowrap";
 
     if (active) {
       return `${baseClasses} text-primary`;
@@ -102,14 +102,11 @@ const Navbar = () => {
 
   const navLinks = [
     { label: "Início", href: "/" },
-    // "Serviços" temporariamente removido — reativar quando SHOW_INDIVIDUAL_GROUP_TRAININGS = true
-    ...(SHOW_INDIVIDUAL_GROUP_TRAININGS ? [{ label: "Serviços", href: "/servicos" }] : []),
-    { label: "Treinos Individuais", href: "/treinos-individuais" },
-    { label: "Galeria", href: "/galeria" },
-    { label: "Footcamp", href: "/footcamp" },
-    { label: "Sobre", href: "/sobre" },
-    { label: "Educação", href: "/educacao" },
-    { label: "Contacto", href: "/contacto" },
+    { label: "Treinos", href: "/treinos-individuais" },
+    { label: "Marcações", href: "/treinos-individuais#questionario" },
+    { label: "Footcamps", href: "/edicoes-anteriores" },
+    { label: "Sobre nós", href: "/sobre" },
+    { label: "Contactos", href: "/contacto" },
   ];
 
   const handleAnchorClick = (e: React.MouseEvent, href: string) => {
@@ -144,12 +141,12 @@ const Navbar = () => {
     <MarqueeBanner />
     <nav className="relative w-full transition-all duration-300 bg-black/75 backdrop-blur py-3 shadow-lg">
       <div className="container mx-auto flex items-center justify-between px-4">
-        <Link to="/" onClick={handleHomeClick} className="flex items-center gap-2 relative z-50 cursor-pointer" aria-label="Ir para a página inicial">
+        <Link to="/" onClick={handleHomeClick} className="flex items-center gap-2 relative z-[70] cursor-pointer" aria-label="Ir para a página inicial">
           <img src={logo} alt="ProTopo Academy" className="h-10" />
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navLinks.map((link) =>
             link.href.startsWith("/") ? (
               <Link
@@ -180,26 +177,14 @@ const Navbar = () => {
             <MessageCircle className="w-4 h-4" />
             WhatsApp
           </a>
-          {FOOTCAMP_ENCERRADO ? (
-            <a
-              href={WHATSAPP_URL_PROXIMA_EDICAO}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 bg-gradient-gold text-primary-foreground px-6 py-2.5 rounded-lg font-heading font-bold text-sm uppercase tracking-wider hover:opacity-90 transition-all shadow-md hover:shadow-lg"
-            >
-              Outono 2026
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </a>
-          ) : (
-            <Link
-              to={SHOW_INDIVIDUAL_GROUP_TRAININGS ? "/marcar" : "/marcar?tipo=footcamp"}
-              onClick={() => setMenuOpen(false)}
-              className="group inline-flex items-center gap-2 bg-gradient-gold text-primary-foreground px-6 py-2.5 rounded-lg font-heading font-bold text-sm uppercase tracking-wider hover:opacity-90 transition-all shadow-md hover:shadow-lg"
-            >
-              {SHOW_INDIVIDUAL_GROUP_TRAININGS ? "Marcar" : "Inscrever Footcamp"}
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-          )}
+          <Link
+            to="/treinos-individuais#questionario"
+            onClick={() => setMenuOpen(false)}
+            className="group inline-flex items-center gap-2 bg-gradient-gold text-primary-foreground px-4 xl:px-6 py-2.5 rounded-lg font-heading font-bold text-xs xl:text-sm uppercase tracking-wider hover:opacity-90 transition-all shadow-md hover:shadow-lg whitespace-nowrap"
+          >
+            Marcar treino
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -215,11 +200,10 @@ const Navbar = () => {
       {/* Mobile menu - full screen overlay */}
       <div
         className={`lg:hidden fixed inset-0 w-screen z-[60] flex flex-col items-center justify-center gap-4 overflow-y-auto transition-all duration-300 ease-out ${
-          menuOpen ? "opacity-100 pointer-events-auto backdrop-blur-xl" : "opacity-0 pointer-events-none backdrop-blur-0"
+          menuOpen ? "opacity-100 pointer-events-auto bg-background" : "opacity-0 pointer-events-none bg-background/0"
         }`}
         style={{
           height: "100dvh",
-          backgroundColor: "rgba(0, 0, 0, 0.72)",
           WebkitBackdropFilter: menuOpen ? "blur(16px) saturate(140%)" : "blur(0px)",
           backdropFilter: menuOpen ? "blur(16px) saturate(140%)" : "blur(0px)",
           paddingTop: "calc(env(safe-area-inset-top) + 5rem)",
@@ -259,27 +243,14 @@ const Navbar = () => {
           <MessageCircle className="w-5 h-5" />
           WhatsApp
         </a>
-        {FOOTCAMP_ENCERRADO ? (
-          <a
-            href={WHATSAPP_URL_PROXIMA_EDICAO}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground w-full max-w-xs px-10 py-4 rounded-lg font-heading font-bold text-lg uppercase tracking-wider text-center"
-          >
-            Outono 2026
-            <ArrowRight className="w-5 h-5" />
-          </a>
-        ) : (
-          <Link
-            to={SHOW_INDIVIDUAL_GROUP_TRAININGS ? "/marcar" : "/marcar?tipo=footcamp"}
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground w-full max-w-xs px-10 py-4 rounded-lg font-heading font-bold text-lg uppercase tracking-wider"
-          >
-            {SHOW_INDIVIDUAL_GROUP_TRAININGS ? "Marcar" : "Inscrever Footcamp"}
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        )}
+        <Link
+          to="/treinos-individuais#questionario"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground w-full max-w-xs px-10 py-4 rounded-lg font-heading font-bold text-lg uppercase tracking-wider"
+        >
+          Marcar treino
+          <ArrowRight className="w-5 h-5" />
+        </Link>
       </div>
     </nav>
     </div>

@@ -1,6 +1,6 @@
-import { MessageCircle, Heart } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 import AnimateOnScroll from "./AnimateOnScroll";
-import { WHATSAPP_URL_PROXIMA_EDICAO } from "@/lib/constants";
 
 const ThankYouSection = () => {
   return (
@@ -22,15 +22,13 @@ const ThankYouSection = () => {
               O ProTopo Footcamp Verão 2026 chegou ao fim. Obrigado a todos os atletas, famílias e
               equipa técnica que fizeram parte desta edição.
             </p>
-            <a
-              href={WHATSAPP_URL_PROXIMA_EDICAO}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white w-full sm:w-auto px-8 py-4 rounded-lg font-heading font-bold text-base uppercase tracking-wider hover:opacity-90 transition-all shadow-lg"
+            <Link
+              to="/galeria"
+              className="group inline-flex items-center justify-center gap-2 border border-primary/40 text-foreground w-full sm:w-auto px-8 py-4 rounded-lg font-heading font-bold text-base uppercase tracking-wider hover:bg-primary/10 transition-all"
             >
-              <MessageCircle className="w-5 h-5" />
-              Receber novidades
-            </a>
+              Ver fotografias
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </AnimateOnScroll>
       </div>
