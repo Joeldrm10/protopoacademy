@@ -1,3 +1,7 @@
+# Ajustes ao questionário de Treinos Individuais
+- [x] Atualizar posições, objetivos físicos, modalidades e nomes dos packs sem alterar preços nem dados antigos.
+- [x] Verificar gravação, apresentação no Admin, exportação e comportamento em computador e telemóvel; pedido real de teste confirmado e removido, dez testes passaram.
+
 # Correção dos filtros de exportação
 - [x] Selecionar Outono por defeito, filtrar a leitura pelo identificador da edição, sinalizar legados e corrigir nomes dos ficheiros.
 - [x] Downloads reais verificados: 22 Outono, 91 Verão (legados sem edição), 113 todas; dez colunas e nomes coincidem, sem gravações, acesso reservado, oito testes passaram.

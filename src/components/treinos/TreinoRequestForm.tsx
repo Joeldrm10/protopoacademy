@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DIAS, OBJETIVOS, PACKS, POSICOES, eur, idade, treinoPreco, type PackTipo } from "@/lib/treinos";
+import { DIAS, OBJETIVOS, PACKS, PACK_LABEL, POSICOES, eur, idade, treinoPreco, type PackTipo } from "@/lib/treinos";
 
 const Section = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
   <fieldset className="border-t border-border pt-6 first:border-0 first:pt-0">
@@ -156,7 +156,7 @@ const TreinoRequestForm = () => {
 
       <Section n={5} title="Modalidade de treino">
         <div className="grid sm:grid-cols-3 gap-2">
-          {[["1", "Treino individual — 1 atleta"], ["2", "Grupo de 2 atletas"], ["3", "Grupo de 3 atletas"], ["4", "Grupo de 4 atletas"], ["5", "Grupo de 5 atletas"], ["nao-sei", "Ainda não sei"]].map(([v, l]) => (
+          {[["1", "Treino individual — 1 atleta"], ["2", "Grupo de 2 atletas"], ["3", "Grupo de 3 atletas"], ["4", "Grupo de 4 atletas"], ["5", "Grupo de 5 atletas"]].map(([v, l]) => (
             <Chip key={v} active={atletas === v} onClick={() => setAtletas(v)}>{l}</Chip>
           ))}
         </div>
@@ -170,7 +170,7 @@ const TreinoRequestForm = () => {
 
       <Section n={6} title="Pack pretendido">
         <div className="grid sm:grid-cols-2 gap-2">
-          {[...PACKS.map((p) => [p.value, p.desconto ? `${p.label} — ${p.desconto * 100}% de desconto` : p.label]), ["nao-decidi", "Ainda não decidi"]].map(([v, l]) => (
+          {PACKS.map((p) => [p.value, PACK_LABEL[p.value]]).map(([v, l]) => (
             <Chip key={v} active={pack === v} onClick={() => setPack(v)}>{l}</Chip>
           ))}
         </div>

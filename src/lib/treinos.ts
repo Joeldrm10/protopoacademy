@@ -29,13 +29,13 @@ export function treinoPreco(atletas: number, pack: PackTipo) {
 export const eur = (v: number) =>
   new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR", maximumFractionDigits: Number.isInteger(v) ? 0 : 2 }).format(v);
 
-export const POSICOES = ["Guarda-redes", "Defesa central", "Defesa lateral", "Médio defensivo", "Médio centro", "Médio ofensivo", "Extremo", "Avançado", "Ainda sem posição definida"];
+export const POSICOES = ["Guarda-redes", "Defesa central", "Lateral direito", "Lateral esquerdo", "Médio", "Extremo", "Avançado", "Ainda sem posição definida"];
 export const DIAS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"];
-export const OBJETIVOS = ["Técnica individual", "Passe e receção", "Condução de bola", "Drible e situações de 1x1", "Finalização", "Pé não dominante", "Velocidade e agilidade", "Coordenação motora", "Posicionamento", "Tomada de decisão", "Confiança com bola", "Treino específico de guarda-redes", "Desenvolvimento global", "Outro"];
+export const OBJETIVOS = ["Técnica individual", "Passe e receção", "Condução de bola", "Drible e situações de 1x1", "Finalização", "Pé não dominante", "Velocidade e agilidade", "Coordenação motora", "Posicionamento", "Tomada de decisão", "Confiança com bola", "Treino específico de guarda-redes", "Desenvolvimento global", "Potência", "Força", "Resistência", "Aceleração", "Explosividade", "Equilíbrio", "Mobilidade", "Mudança de direção", "Capacidade de salto", "Outro"];
 
 export const ESTADOS_PEDIDO: Record<string, string> = { novo: "Novo pedido", contactado: "Contactado", aguardar: "A aguardar confirmação", confirmado: "Confirmado", cancelado: "Cancelado" };
 export const ESTADOS_SESSAO: Record<string, string> = { agendado: "Agendado", realizado: "Realizado", cancelado: "Cancelado", reagendado: "Reagendado" };
-export const PACK_LABEL: Record<string, string> = { avulso: "Treino avulso", pack5: "Pack de 5 treinos", pack10: "Pack de 10 treinos" };
+export const PACK_LABEL: Record<string, string> = { avulso: "Uma sessão", pack5: "Pack de 5 treinos", pack10: "Pack de 10 treinos" };
 
 export function estadoPagamento(total: number, pago: number) {
   if (pago <= 0) return "Por pagar";
