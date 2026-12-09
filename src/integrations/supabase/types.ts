@@ -61,6 +61,7 @@ export type Database = {
           toma_medicacao: boolean | null
           valor_total: number | null
         }
+        ComputedFields: never
         Insert: {
           alergias_descricao?: string | null
           autorizacao_imagem?: boolean | null
@@ -166,6 +167,7 @@ export type Database = {
           idade: string | null
           nome: string
         }
+        ComputedFields: never
         Insert: {
           aprovado?: boolean
           avaliacao: number
@@ -195,6 +197,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
